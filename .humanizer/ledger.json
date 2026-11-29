@@ -1,0 +1,1245 @@
+{
+  "files": {
+    "Resources/en.lproj/Localizable.strings": {
+      "sha256": "bab7c25421421a6ce1997376ab2494100a05cae1b78bcd241a6ed525f28b1331",
+      "total_strings": 120,
+      "updated_at": "2026-11-29T00:22:01Z"
+    },
+    "Resources/en.lproj/ServicesMenu.strings": {
+      "sha256": "792868b6b87b4b517a225c5e303fd3f180f90295902f9746041fc478090a2350",
+      "total_strings": 1,
+      "updated_at": "2026-11-29T00:22:01Z"
+    },
+    "Resources/zh-Hans.lproj/Localizable.strings": {
+      "sha256": "000ba44c3a89cdc31e090305ec04d37d0744ed8cfbbc056b4ac95563263f2c23",
+      "total_strings": 120,
+      "updated_at": "2026-11-29T00:22:01Z"
+    },
+    "Resources/zh-Hans.lproj/ServicesMenu.strings": {
+      "sha256": "2079cd7e7748a76ba00ee9d570429be3085b055fde2ff4002f722905b0029bcb",
+      "total_strings": 1,
+      "updated_at": "2026-11-29T00:22:01Z"
+    }
+  },
+  "strings": {
+    "Resources/en.lproj/Localizable.strings": {
+      "%@ · 无法预览此类型": {
+        "sha256": "5f169304b52207e8a8e95d9fd1776b6ed01d9389f8337f2fad7f32963b34c95f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%@ · Preview not available"
+      },
+      "%d 个应用程序可安装": {
+        "sha256": "7cb4c4c737588d9b85d6c47878a043b0af4a8bb007dc325531c4b0c7b01b9be1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d apps ready to install"
+      },
+      "%d%%  ·  约 %d 分 %d 秒": {
+        "sha256": "3b725c165ab84ef23329edfef0d96b8ca4ed67d13d8cbd5f5ef7ed9dc4e2464d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%%  ·  About %dm %ds left"
+      },
+      "%d%%  ·  约 %d 秒": {
+        "sha256": "7667b9ab82304cccff29f62147c903ec290efadb34d8a8d2e70546761638707b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%%  ·  About %ds left"
+      },
+      "%d%%  正在估算剩余时间…": {
+        "sha256": "d03d328989b33cfcfc7fd6469cbd9baf5b8c14d3f01a13f7854a903d84d1d977",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%%  Calculating time remaining…"
+      },
+      "%d%% · 正在复制到应用程序": {
+        "sha256": "17a8df2192859336f2a2c90f6ebae66a398a529cb43b4ad6930a33414904a4c9",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%% · Copying to Applications"
+      },
+      "%d%% · 正在解压": {
+        "sha256": "5d6fdf8f7b46c3367280a0a9b1d7d86be14070b300a568801db730201e1ffdc4",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%% · Extracting"
+      },
+      "7-Zip 压缩包": {
+        "sha256": "616a855031a10b6a5519e59ac18eba2036f3edc4ccf62bcdd2d7613e0aa54b04",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "7-Zip Archive"
+      },
+      "AZip - 已安装 %@": {
+        "sha256": "bd17a2a78ced785dddd93c2b2424dbd6b2b5af49a44fae0a15c912e507f8274a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installed %@"
+      },
+      "AZip - 正在安装 %@": {
+        "sha256": "3ef0c6fb5fc240331228949f04687f795b0603c343b8c2959a8115c738678186",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installing %@"
+      },
+      "AZip - 正在解压缩 %@": {
+        "sha256": "5f95885dae42ded2097c8d18ae7550a4beb15b2aac66f9329f0acbf72227e8a1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extracting %@"
+      },
+      "AZip - 浏览 %@": {
+        "sha256": "3146feec0cce7ac4e8561a87526babb874460c519dc42b82bbf195053e4175f0",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Browsing %@"
+      },
+      "BZIP2 压缩": {
+        "sha256": "fe90d0e4806be7c3fbe82bba88bee99ec290634323270fa1e8ea06ce8f9d8067",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "BZIP2 Archive"
+      },
+      "DMG 磁盘映像": {
+        "sha256": "bd1b0ae0b3497d26fdbd60887042631f7f4ca5c560968d755820b21ff4722a64",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "DMG Disk Image"
+      },
+      "English": {
+        "sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "English"
+      },
+      "GZIP 压缩": {
+        "sha256": "350f1174241c48b6abceaab84b84088fa28256f7e4e8315850aad965732ddb5c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "GZIP Archive"
+      },
+      "RAR 压缩包": {
+        "sha256": "bd67a60d11eca120e28b0c266b3e98c9e31027de0a00af248bfcdf313cc7c9f4",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "RAR Archive"
+      },
+      "TAR 归档": {
+        "sha256": "b70a64472238d772491d43825b50590b489f1202d76ef4bb12d7bdde22026073",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "TAR Archive"
+      },
+      "TGZ 归档": {
+        "sha256": "c015c40477e7e1b47604182abb84ce0b4c9bc8f05ed0826674708d8d7929258d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "TGZ Archive"
+      },
+      "XZ 压缩": {
+        "sha256": "27d862b5860b13905d3480569a832ef03089d97ff350df2264b932da0ad779dc",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "XZ Archive"
+      },
+      "ZIP 压缩包": {
+        "sha256": "67166d2727240fdc2224604be08863ba72dfb0fd7728c133b7beb78c0d0c454d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "ZIP Archive"
+      },
+      "bsdtar 退出码 %d": {
+        "sha256": "8afc496f429b86ca4e8ca955e37678643c0ed44e49c4d46cd16872f9c6603dbf",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "bsdtar exited with code %d"
+      },
+      "ditto 退出码 %d": {
+        "sha256": "85a33130bfe4cafbf825c62a2be9799490e1f4088c3d3cfc5e66953a5847b932",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "ditto exited with code %d"
+      },
+      "、": {
+        "sha256": "0a07f659461970d8d8dcefe4fff96a1745599810dc7d47391e95c803b7b2072c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": ", "
+      },
+      "「%@」已在「应用程序」文件夹中。覆盖安装会把旧版本移到废纸篓。": {
+        "sha256": "b2429df1e7879921801b11225108d0daf3c08717a5d7074e8a73cc917d7cdaf4",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "\"%@\" already exists in Applications. Replacing it moves the older version to the Trash."
+      },
+      "上一级": {
+        "sha256": "83613183c33ca07be635d1a262ee11a5a3ff5681e99f6418c8740b07d9b481d1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Enclosing Folder"
+      },
+      "上次安装未完成，旧版本备份位于：%@": {
+        "sha256": "f0f0eb0b14ff79f8a9985ac9c19933471efcac268d296f586cfe755b5935dc36",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "The last install didn't finish. Your previous version is backed up at: %@"
+      },
+      "以下格式关联失败：%@": {
+        "sha256": "0c8cdd39de3a94b30646b0c00e46df7938adc3c9a5651a6165b8f4506724d2de",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't set as default for: %@"
+      },
+      "以下格式恢复失败：%@": {
+        "sha256": "ca0a431205a4b8bd71e1955b8ca3ad72b28375ba6b2458ba5da9aa5707233253",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't restore defaults for: %@"
+      },
+      "以后再说": {
+        "sha256": "ccb4c324f516c63335c648ee08a66b8cc78737d26156f0c84707cd0ee4235492",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Not Now"
+      },
+      "作者": {
+        "sha256": "d95082a2ee57f3e40e3050662a346e26a872fd4d0baf57d293ac5a883f0f4ff5",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Author"
+      },
+      "全部关联": {
+        "sha256": "87b3b5dda6254823c6bb59d3c280c56154f4e5fa463b4b4918fa28d46b89f1ee",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Enable All"
+      },
+      "全部恢复为系统默认": {
+        "sha256": "33a3925b62344e5775d0a04a01841a831b5f7855e4da2f0df82e0c5884dca72d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Restore Defaults"
+      },
+      "关于 AZip": {
+        "sha256": "83e5559e02dce593fd98518437fc96de0790f0b7dbc2ec74850ca88b12621246",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "About AZip"
+      },
+      "关联文件格式": {
+        "sha256": "369cafa9eb3ee0941417afbbd7c35b0e50ccd32a094b3ba0224a17e6816e0d7d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Set as Default App"
+      },
+      "关闭": {
+        "sha256": "7d9eb7acb13e24625c404401d8e88b2350e32162455885f18276cf802f7701ed",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Close"
+      },
+      "准备中…": {
+        "sha256": "5d1fa38bcf0d88ca03d187718fd6cf8ad128f288f66d402d331476a85774d08d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Preparing…"
+      },
+      "前进": {
+        "sha256": "f1c65e14817efef2b77973a4f63446a7d462cd2636bbe721207107b7d126a001",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Forward"
+      },
+      "勾选后，双击 .dmg 文件将由 AZip 打开。之后可在设置中修改。": {
+        "sha256": "bb778b0bf89dc88aed84e85af333eea726e276dfa2700f9a83040f53617b1466",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "When enabled, double-clicking .dmg files opens them with AZip. You can change this anytime in Settings."
+      },
+      "勾选后，双击对应文件将由 AZip 打开。": {
+        "sha256": "61d4bb03024a159f15217d44f61c68c68cbd3399185db9e90c0c06aa6a15ada4",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "When enabled, double-clicking these files in Finder opens them with AZip."
+      },
+      "双击打开": {
+        "sha256": "2dd5372bac2f9d95821267e36837b8e8e96c9c4bb5f9b5a30d3bc72862789b31",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Double-click to open"
+      },
+      "双击磁盘映像一键安装应用，双击压缩包直接解压。": {
+        "sha256": "cbdb6edd059ab132d26884f082024920e04b685cda07020a19b7e6fc47bdb352",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Double-click a disk image to install apps, or an archive to extract it in place."
+      },
+      "双击进入文件夹": {
+        "sha256": "18d59a65b4cef3854f25f6b20f9465e602dfd9c74368ad2952d8416ecc5027b2",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Double-click to open folder"
+      },
+      "发生未知错误（%@）": {
+        "sha256": "5defbf7b2ef313ea3ccda1c91dfc552095e57744c65a3d76ee59d3d27244f4dc",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Something went wrong (%@)"
+      },
+      "取消": {
+        "sha256": "19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Cancel"
+      },
+      "取消解压": {
+        "sha256": "d019fb041f8074391e24879282192d4a4458a9d2717f7724983580fd3be17cf1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Cancel Extraction"
+      },
+      "可安装：%@": {
+        "sha256": "239b7bcc30487d000c05947f58b6b19f39054f68bf23da571fd00b71c46d8232",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Ready to install: %@"
+      },
+      "后退": {
+        "sha256": "76900f1bfd16c8d4dd3d25e6f46638d7165aee23883ccea6bfe071c514421769",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Back"
+      },
+      "好": {
+        "sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "OK"
+      },
+      "安装/解压后把 DMG/压缩包移动到废纸篓": {
+        "sha256": "50f7ae70196b06e6b12f8e2a58bd3fd582393877c38ced63ffdce97335197a43",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Move original file to Trash after installing or extracting"
+      },
+      "安装失败：%@": {
+        "sha256": "c997128c09fdf18e7b0939ecd95619253838a1b1a61070d7ae8d45a9c423b550",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't install: %@"
+      },
+      "安装完成": {
+        "sha256": "2cee7aafedf4fea665928bd6d7b05327bc44a295fb0dad44bae29a9af9414dea",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installation complete"
+      },
+      "安装应用": {
+        "sha256": "7f717f55d7c2e2732f0504f3cebec0d7fed06070ab1fed8622fbaa85ed4bceb1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Install App"
+      },
+      "密码": {
+        "sha256": "e7cf3ef4f17c3999a94f2c6f612e8a888e5b1026878e4e19398b23bd38ec221a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Password"
+      },
+      "密码不正确，或该磁盘映像有额外保护，无法解锁。": {
+        "sha256": "963471be38f49673585909c35acfbd758fe837aa90be62065f5dbe8c7a122642",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Wrong password, or this disk image has extra protection and can't be unlocked."
+      },
+      "导出到…": {
+        "sha256": "edd49bebabb093a3252c35ba74373d946041cf77c49ce41eb7de54560a5b402e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Export to…"
+      },
+      "已停止": {
+        "sha256": "1a4f630ac1b69fd00728fa8a672ded71d0eae8516cb23e78f94529113399b79b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Stopped"
+      },
+      "已全部关联到 AZip": {
+        "sha256": "4d12d7d8345e5edf328c992484da222d291fd7fd79fec2713a6649d7c94222bc",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "All formats set to open with AZip"
+      },
+      "已全部恢复为系统默认": {
+        "sha256": "6c3c78a0ee191662c293d97cd90505dd5e20b837af50b1683a8f1a2e37329a44",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Restored all formats to system defaults"
+      },
+      "已取消": {
+        "sha256": "13ca2ee2499310d97a5515fb5fd80b75da66f4cf2775273658eb2b3fdcd3bd3d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Canceled"
+      },
+      "已取消安装": {
+        "sha256": "9e6ab0c5f8bc9b2e97a92f6c1fb153026161eae520be84b3ca037d20e60b8fb1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installation canceled"
+      },
+      "已取消解压": {
+        "sha256": "cae83e6899cbebdac294d4f1c159d13012ed0065916209bdc229121ef2859fce",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extraction canceled"
+      },
+      "已安装 %@": {
+        "sha256": "bd17a2a78ced785dddd93c2b2424dbd6b2b5af49a44fae0a15c912e507f8274a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installed %@"
+      },
+      "已安装，但无法推出磁盘映像：%@": {
+        "sha256": "c78539864fceeb8063a26d2aff3d10794dc480b7b68d7b3a2625d7b63f4ed9d2",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "App installed, but the disk image couldn't be ejected: %@"
+      },
+      "已将 %@ 关联到 AZip": {
+        "sha256": "1275f34f3c7f3209541f6623b795cb1b5d1cb0a92241503423c99dce420a218c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Set AZip as default for %@"
+      },
+      "已将 %@ 恢复为系统默认": {
+        "sha256": "e2060d79ce9d5945568e8adb39da646b3a716309214ac77b547d5ca9fb64dc69",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Restored system default for %@"
+      },
+      "已解压到「%@」": {
+        "sha256": "b7de30f94eca56433c83e677c9516ee12b8cd458248802b5315ae67461ab7ad6",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extracted to \"%@\""
+      },
+      "应用程序已存在": {
+        "sha256": "c1de16e3677a95f47956cbb05ac673815490434bb7d601bf9244c232960da68b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "App Already Exists"
+      },
+      "快速安装": {
+        "sha256": "eed87f5100f03ee34a783e8a21f7ee24a5573aa944a4e73a1da9ab293a891cc1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Quick Install"
+      },
+      "所选项目不是有效的应用程序。": {
+        "sha256": "db9f6eb934e11ec4b8ceb8b60719e61a332a1f5ee722269ac78372bd7da99c6f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "The selected item isn't an app."
+      },
+      "打开": {
+        "sha256": "ed077f3d8125d60dca1979c7133601bd187d47c73ed9975028f677e49e709942",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Open"
+      },
+      "打开…": {
+        "sha256": "1f1d592bdd1a236a99c7a8fe748c4636efc0296293d684f86cf4488ad4587e9a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Open…"
+      },
+      "把应用安装到「应用程序」文件夹": {
+        "sha256": "b013671182615f8aa9f40cff1e3e9ff5dcd0678683bfefcd989b587915e932ea",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Install to the Applications folder"
+      },
+      "操作超时，请稍后重试。": {
+        "sha256": "0509be566177a4a098f8bc2cc05d0bc94aafb9e9ee4857e6382fba9db84450c7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Timed out. Please try again."
+      },
+      "文件关联": {
+        "sha256": "7610a550d17a2a4ea158034cace32a67e7f7dd29925b7c4bcf1f92dbad4234be",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "File Associations"
+      },
+      "无法启动系统工具。\n%@": {
+        "sha256": "3f6f4e913770d0b0122bb2afe2f2670a3dd6cdfeafb09f0681a490ff8b4b3a7c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't launch system tool.\n%@"
+      },
+      "无法安装到 %@：%@；且无法从备份 %@ 回滚：%@": {
+        "sha256": "c2d4e29a13e3452aa526fafd0bee48494dc592ab1e7f70d8d54f5d830e1c93e4",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't install to %@ (%@), and couldn't restore the backup from %@ (%@)"
+      },
+      "无法将 %@ 设为默认打开方式（错误码 %d）": {
+        "sha256": "b8d73c427b2f5fe7738313adcf14a23cf50350a063a5cf04f629855e87cf4bdd",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't set AZip as default for %@ (error %d)"
+      },
+      "无法打开文件夹": {
+        "sha256": "3a67e81314fb5bfb703cab01787355bfbfef67c003fd12c82a33621b08214148",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't open folder"
+      },
+      "无法打开该磁盘映像。\n%@": {
+        "sha256": "8a31b5a5d4fce13d11f396522b2b99da0b41fd6a3ceb7f4a54647b43a930e5f7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't open this disk image.\n%@"
+      },
+      "无法打开该磁盘映像，文件可能已损坏。": {
+        "sha256": "276f9666a4e0e8d33a4b67fdd5e4a221d5175a86b026ff173804763876096d05",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't open this disk image. The file may be damaged."
+      },
+      "无法推出上一个磁盘映像：%@。将在下次打开或关闭时重试。": {
+        "sha256": "122ad1d7812195693b1c740c6e729d28e13b7477da789afb281c52fc3a9e6903",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't eject the previous disk image: %@. AZip will try again later."
+      },
+      "无法推出磁盘映像：%@": {
+        "sha256": "236aae7a800149d8321e41c397211bc7a3b7d5886246c99a434c27a52453f10f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't eject disk image: %@"
+      },
+      "无法读取目录": {
+        "sha256": "62f2064f34c341a427b170e6663fa88512e6ce2b4a85ba877de9b23d86d6f0bb",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't read folder"
+      },
+      "无法预览此文件": {
+        "sha256": "31b952ec7214d9de0babcb6d972504a183d682e0de547148fcc567fb39d17ba8",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Can't preview this file"
+      },
+      "普通退出失败（%@）；强制退出失败（%@）": {
+        "sha256": "07c9c17c66966dfed48c8aae6cbe73c2a727708c658a98bd51df5f1cf95e61f5",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't eject (%@), and force eject also failed (%@)"
+      },
+      "暂不支持解压 .%@ 格式": {
+        "sha256": "a221cf8ad6646d3ef047f46afb96eba08ed90fecc8792c23e01246f1cfd297a9",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "AZip doesn't support .%@ archives yet"
+      },
+      "正在安装…": {
+        "sha256": "530bcc355f0a3cd6a75a5216f1648e3dc48da5615ee41f56e033f4732982a3df",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installing…"
+      },
+      "正在安装，请等待完成后再打开其他磁盘映像": {
+        "sha256": "6a85767b7b4bd08087ffbc2a2bb403fb4d5b10de105c942866272d9a5e0db975",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installing an app. Wait for it to finish before opening another disk image."
+      },
+      "正在安装，请等待完成后再退出": {
+        "sha256": "5e3d06b5e50ec090b83078c73b6ff0037aeaa5e6b2dce587a14d2042b2dfb1b7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Installing an app. Wait for it to finish before quitting."
+      },
+      "正在挂载…": {
+        "sha256": "c926c2c50e65d5a5799f548604472ee8554b53c376e45be580b3a06a484d8fc0",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Opening…"
+      },
+      "此磁盘映像已加密": {
+        "sha256": "735e3eaeb90b4fdc82610da266c5b835d6d1e6b20c5000c946b6ab963ef04daf",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "This disk image is encrypted"
+      },
+      "此磁盘映像没有可安装的应用程序": {
+        "sha256": "c5f33f5d6dd3512a1fa697c717b9343d83cf8952ba17ef6d1f95c76e48363196",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "No installable apps in this disk image"
+      },
+      "没有可浏览的压缩包": {
+        "sha256": "4f963813cfac60e43dbd0174bfddcc7646184899f370cde2c69407cc57ee447b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "No archive to browse"
+      },
+      "没有权限写入应用程序文件夹，请在访达中手动拖拽安装。": {
+        "sha256": "d711a9e5c8ab058a952fddb32766e3edbb9d098672c185c6a5bbd70d8c968338",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Can't write to the Applications folder. Drag the app into Applications in Finder instead."
+      },
+      "没有权限写入解压目标文件夹": {
+        "sha256": "1f46b9613a4c9890860be8ee5b4f6f5e03adcacf2f3885b197d7adf7ff48c22a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Can't write to the destination folder"
+      },
+      "版本 %@": {
+        "sha256": "69ea5a45920209ea3090a258eb4b2005ae2d606fcc11ecdac7884dcac6d5c317",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Version %@"
+      },
+      "界面语言": {
+        "sha256": "a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Language"
+      },
+      "目标位置已存在“%@”，请确认是否覆盖。": {
+        "sha256": "2736830718dd75578576015a95354deafdf2aed507f802db4fccf4f36d5cd874",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "\"%@\" already exists in Applications. Replace it?"
+      },
+      "确认关联": {
+        "sha256": "10886554da510708e6b9477cf65a955c7872ae406adc23aa05bd3ece5a8741e3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Set as Default"
+      },
+      "磁盘映像挂载与安装使用系统组件 hdiutil、ditto。": {
+        "sha256": "8471c32b47aee2279f7e61f33823262378102b5930532c80daaa97d000120698",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Disk image mounting and app installation use macOS's built-in hdiutil and ditto."
+      },
+      "简体中文": {
+        "sha256": "9937e365aaf3a0854053a3179584ad9cd82e1164ea8535b50c1e6ae7102b373c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "简体中文"
+      },
+      "致谢": {
+        "sha256": "4be0f860ee3560910d50596233fe802eeecf0972c7a9de427a76ae9a622e2ea1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Acknowledgments"
+      },
+      "覆盖安装": {
+        "sha256": "95e154398a4bc0091aa4d6b607472ac5a89e41fbc84a3a49f823314d6de9eebc",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Replace"
+      },
+      "解压": {
+        "sha256": "c15301c0e6470e212900d9ac191be58d753a8aab44a51720610ed916886da522",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extract"
+      },
+      "解压到此处": {
+        "sha256": "f0064f1d815dc3ba7e79f77ae3db7867e6102a95cb0145ba4f9dd3f351d8c369",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extract Here"
+      },
+      "解压失败": {
+        "sha256": "675c758b3ba8ba28a1e41a5a0e279f9954b0d559e00364092c7b299e8abd446d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extraction Failed"
+      },
+      "解压失败：%@": {
+        "sha256": "7fd5fd23b84680c1eb810dac2016c6e27cefc4c1179d4d8aa611f295c6b33e24",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't extract: %@"
+      },
+      "解压完成": {
+        "sha256": "6df0fcf6162eb5c371261dcd7fc8f3c86705047508a662fe74e73f01b708fd1a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extraction Complete"
+      },
+      "解压缩到…": {
+        "sha256": "cfd98074d82282e8f9157f2a7acc780768f951fb107fd050e1c9eabfb631fe4f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Extract to…"
+      },
+      "解压能力由 macOS 自带的 bsdtar / libarchive 提供（BSD 2-Clause 许可）。": {
+        "sha256": "b47207ac0b7e708ef3968692360ae2fdf28a7e2e7a359c06af50bd7cc1969e66",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Archive extraction is powered by macOS's built-in bsdtar / libarchive (BSD 2-Clause License)."
+      },
+      "解开": {
+        "sha256": "4ac709aa58bcfe5dca223072cd22986a2ad4e15f577c344466851b65322e416c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Unlock"
+      },
+      "设置失败：%@": {
+        "sha256": "bb73f0410e0cb4dad3c75c021a3a60712e4959f45644e7e6a6d4e8d4b507294f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Couldn't update setting: %@"
+      },
+      "跟随系统": {
+        "sha256": "5fb458ceaaefce4b9e125bbcd8d16a1ddc4317c04dd703cee17159a4b052794e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Follow System"
+      },
+      "返回根目录": {
+        "sha256": "0c48047463595d69e1090175db5d74746e2bda9cf7a487a679128ef92645a6ee",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Back to Root"
+      },
+      "这个文件不是可挂载的磁盘映像（例如刷机镜像或分区镜像），macOS 无法打开它。": {
+        "sha256": "c8cad6b4fe465e8d19dfeb670cf5ce481a41ed211cfc9b533edb1eb2f0e2793c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "This file isn't a mountable disk image (it may be a firmware or partition image), so macOS can't open it."
+      },
+      "这个文件夹是空的": {
+        "sha256": "3043f9fa4d316295c4a6977f9ff3c2f1ea8fb2a1a0bb1822b189495668f4bab9",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "This folder is empty"
+      },
+      "退出码 %d：%@": {
+        "sha256": "31b5373b565c78d562134073c91005905db0e429cec4bdeb021dfce4a80cbd7a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "exit code %d: %@"
+      },
+      "选择目标文件夹，压缩包内容会解压到以压缩包命名的子文件夹里。": {
+        "sha256": "6a4a75a2c59d51c5ac54f02dc4e43d47e32edbdc39264ac9358dc21aeab1410f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Choose a folder. Files will be extracted into a subfolder named after the archive."
+      },
+      "选择要安装的应用程序": {
+        "sha256": "8a9b6ba0343309f53e1a0f427f43720e26fb567c50b83511f35c850979fe3bc0",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "Choose an App to Install"
+      }
+    },
+    "Resources/en.lproj/ServicesMenu.strings": {
+      "用 AZip 浏览压缩包": {
+        "sha256": "2aa43c404c497235e7b932d62669372d1fef2c0d0e37e3e931d4c0a448c7ef1a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "View with AZip"
+      }
+    },
+    "Resources/zh-Hans.lproj/Localizable.strings": {
+      "%@ · 无法预览此类型": {
+        "sha256": "bb49056070d0cc91add8f250deec868642c606d8d29a5abc0e4a5289293dc881",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%@ · 暂不支持预览"
+      },
+      "%d 个应用程序可安装": {
+        "sha256": "c5472d649e9b8a90bce60b41f785cfad9911869d21945375222d7ee45a6b55cc",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "共 %d 个应用可安装"
+      },
+      "%d%%  ·  约 %d 分 %d 秒": {
+        "sha256": "f4674798e043160ce890eda9000fa318807ebfcea2fd2b8ba229b58e227fb339",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%%  ·  大约还需 %d 分 %d 秒"
+      },
+      "%d%%  ·  约 %d 秒": {
+        "sha256": "7517a4b6423350855cbdcea60c514b3a13c9ef100b685f84fa426a19f1c16ef6",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%%  ·  大约还需 %d 秒"
+      },
+      "%d%%  正在估算剩余时间…": {
+        "sha256": "d8dfd6557b019fa69b7fc1cfa535e163d76482f828c1bb6598df718e80d3136a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%%  正在计算剩余时间…"
+      },
+      "%d%% · 正在复制到应用程序": {
+        "sha256": "ad1947fc7e7a4006664deb5fc4b772f26632222b620caf5bdf58ebcaedf88b1d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%% · 正在复制到「应用程序」"
+      },
+      "%d%% · 正在解压": {
+        "sha256": "d23b8fd1c73f29ef139552eb49b27bd4472a5d71b277d8c59622f6a5dd844c1e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%d%% · 正在解压"
+      },
+      "7-Zip 压缩包": {
+        "sha256": "62c1325b5e7c8737d539a94055212e8708ab3ae72877eb2d18837b97f3e1fc45",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "7-Zip 压缩包"
+      },
+      "AZip - 已安装 %@": {
+        "sha256": "4de28ba5ffae5257770de4db20540bd94570cfc05827e07d68cbf0e565db219b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已安装 %@"
+      },
+      "AZip - 正在安装 %@": {
+        "sha256": "1ec13afff56f5aeb25f072391a660f00d3c9af38df13e3565f88e84976666f7a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "正在安装 %@"
+      },
+      "AZip - 正在解压缩 %@": {
+        "sha256": "293ce476fa71557c79e61911abb493da489ff29c55dca435cea715fecaa3907b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "正在解压 %@"
+      },
+      "AZip - 浏览 %@": {
+        "sha256": "ae2c28730aecf84ae82d609d835b1010b275bcae1f606c24ca4b8296b15c424f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "浏览 %@"
+      },
+      "BZIP2 压缩": {
+        "sha256": "0e78442d6e3b94f90754701e575d372b2178face68d3a40a6b46a9187c1c8725",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "BZIP2 压缩包"
+      },
+      "DMG 磁盘映像": {
+        "sha256": "5b921314fa1fcda8dfea5fca4dae60a3ace0be87a962cd73373cbae6eaef03d7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "DMG 磁盘映像"
+      },
+      "English": {
+        "sha256": "ba118bf7fc9c1aedc1edb28a0aa86e0b43b681f222af6616e13c43be87815b06",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "English"
+      },
+      "GZIP 压缩": {
+        "sha256": "409cdbdd1ce810097a6a2dab6eec8162307828c355b51a19854e67211c48f802",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "GZIP 压缩包"
+      },
+      "RAR 压缩包": {
+        "sha256": "1870168ff017d3daed572ed40946c274a108e8173880ecdb4ecbc722ab161686",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "RAR 压缩包"
+      },
+      "TAR 归档": {
+        "sha256": "8d65a906dbeb49247b77f74be75e3ba64f9e13dff2745e9ae9046aba2da42ed6",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "TAR 归档包"
+      },
+      "TGZ 归档": {
+        "sha256": "bd1ac0b711afdfb43a291faf931a7437ecb9a728e18f73bb32b2a868da82a292",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "TGZ 归档包"
+      },
+      "XZ 压缩": {
+        "sha256": "bb6d55f1c4f98a6226b2b4b6e82e88c489cc600a566d74d5c2db84484bbc8f23",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "XZ 压缩包"
+      },
+      "ZIP 压缩包": {
+        "sha256": "aeef5e29dcd4d482eb46b64d8e28b109bd1ef14f859c1f7bf257e78ea756f38b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "ZIP 压缩包"
+      },
+      "bsdtar 退出码 %d": {
+        "sha256": "be4db974f5df96a6b786a019d77c844b01ca09e33d6104c396d96081f3bd7626",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "bsdtar 退出码 %d"
+      },
+      "ditto 退出码 %d": {
+        "sha256": "f692bfcdaf3239b7077c9125217e8da7ed6d60559da7e41b5f72d2da4f670f1a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "ditto 退出码 %d"
+      },
+      "、": {
+        "sha256": "c4a40ea8fe35627476f7f8cb9e1fc7f8898f428c6d1ff18b0bc5479d5db39c5f",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "、"
+      },
+      "「%@」已在「应用程序」文件夹中。覆盖安装会把旧版本移到废纸篓。": {
+        "sha256": "14dc9b63d696708854d1452d4af0309f7753ad6673aeaba405e475b5c488c1bd",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "「应用程序」里已经有「%@」了。覆盖安装会把旧版本移到废纸篓。"
+      },
+      "上一级": {
+        "sha256": "8e7847be62b68c2be851a8e91a584035920900a7beb359668bb23dcb8a0589df",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "上一级"
+      },
+      "上次安装未完成，旧版本备份位于：%@": {
+        "sha256": "4896f9d75d2956d552fa3a1ec14084a82d991431001a47e575959d45e19e9ef1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "上次安装意外中断，旧版本备份在：%@"
+      },
+      "以下格式关联失败：%@": {
+        "sha256": "d4a52a79f978eb953f08040b92c88a842b7b3cb0c4cad2e04b8e26a67faab88a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "关联失败：%@"
+      },
+      "以下格式恢复失败：%@": {
+        "sha256": "4d8cd2d76ba30928fd2c5d92ac3c8bca2beceb79102cd29a5ae6824136736107",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "恢复默认失败：%@"
+      },
+      "以后再说": {
+        "sha256": "44ea05e0051d4aa3a36c84719f8a057582d7c479bf2ab14ca02231fddff08466",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "暂不设置"
+      },
+      "作者": {
+        "sha256": "7d4146ca082798f06a3a99c87e2244a5ceb683cdbeda049d7b8a5c342b73edb0",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "作者"
+      },
+      "全部关联": {
+        "sha256": "ec9886e657bf31768e92de6a36f162466c7927baea10b80d5650279dce08d228",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "全部开启"
+      },
+      "全部恢复为系统默认": {
+        "sha256": "3b6c48ce496bdfe4e5e76a5967bbc2350c198457fcd1f4381f26d4b312ffc211",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "全部恢复默认"
+      },
+      "关于 AZip": {
+        "sha256": "ed265cefa81c574abee7b1a68f7d7c492db34e9ef8b7df05448305b2b2399b1e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "关于 AZip"
+      },
+      "关联文件格式": {
+        "sha256": "92266a09da80567ffb8b7400d680e2561fd4b558a314b233a65933b81d44f7de",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "设为默认打开方式"
+      },
+      "关闭": {
+        "sha256": "3fd47edce45b3603d4192f61dbf3e51162589b0951042a18d244132ac92e7bb7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "关闭"
+      },
+      "准备中…": {
+        "sha256": "871be2654869720f6b1da2bf2b65ef1bd3e5faffe898da5c569bac7e4512271c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "准备中…"
+      },
+      "前进": {
+        "sha256": "d681c6e2947ae79bbe8d4de3103e28285c82f413e5e446b167773d744a7d6674",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "前进"
+      },
+      "勾选后，双击 .dmg 文件将由 AZip 打开。之后可在设置中修改。": {
+        "sha256": "58c9e9af69ec6caa4a1319ada0d5810ae9e75730e37739c738b0cc0c1ffa0648",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "开启后，双击 .dmg 文件会直接用 AZip 打开，随时可以在设置里改。"
+      },
+      "勾选后，双击对应文件将由 AZip 打开。": {
+        "sha256": "6f49a126049339db7c3e5376b8d85a7701c205bcc5505276712baa50e9b8b166",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "开启后，在访达里双击对应格式会直接用 AZip 打开。"
+      },
+      "双击打开": {
+        "sha256": "1ad5776b3a1e694e27979adb5bfe5d5d7d36f2165c73b21e265b7fd20163f3b1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "双击打开"
+      },
+      "双击磁盘映像一键安装应用，双击压缩包直接解压。": {
+        "sha256": "5b7bd4acdcddc1eac42737264c24cd36b2bce822058fa1ba83467e6742396bcd",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "双击 DMG 直接装应用，双击压缩包原地解压。"
+      },
+      "双击进入文件夹": {
+        "sha256": "1f53379e883f03cdd928cfbb560355df23184e2f0819db4d347e24d65f9a5d14",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "双击进入文件夹"
+      },
+      "发生未知错误（%@）": {
+        "sha256": "bb8fe8e6e44d254d3b4c0565f51868f9f720dce8c6c0da11f6c9a33681c89aa6",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "出错了（%@）"
+      },
+      "取消": {
+        "sha256": "2cd0f3be8738a86cede1a1452f874f31d569864bbb00cacd4130990f4610cb5c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "取消"
+      },
+      "取消解压": {
+        "sha256": "d0772525d71de4bf5756ab3d21ceace3cf4d4fb5b3c3cf59ee1af1d58e3adc95",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "取消解压"
+      },
+      "可安装：%@": {
+        "sha256": "95a822fce37aca7ab70f7f3dc85d20d68123a12c953d9ada6e78630ed76fe6da",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "可安装：%@"
+      },
+      "后退": {
+        "sha256": "2d1d8c1e38956beaf0112de0bce3d295212bbdb1479d6665f39c7e7f20d49f4c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "后退"
+      },
+      "好": {
+        "sha256": "f867f34178594f891eb70a4260f62b1d9289cfa60394f9fee1cbbe4a8b4bf436",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "好"
+      },
+      "安装/解压后把 DMG/压缩包移动到废纸篓": {
+        "sha256": "71a53de1e201f31570a1d21944e07edd353181fb468aa69c9c96f1f3a0e3b5d9",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "安装或解压后，把原文件移到废纸篓"
+      },
+      "安装失败：%@": {
+        "sha256": "a1505ccc6cac6b6fd766d67233c708c7b322b7b34ee3efa1134709b856efea58",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "安装失败：%@"
+      },
+      "安装完成": {
+        "sha256": "57cf47f232a8f472bf1c94ee49cc8770fa43cbc36fccd15c47b1cb37d9aa4f85",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "安装完成"
+      },
+      "安装应用": {
+        "sha256": "a298ba1f627c06e80387235522ad61d1a96e87d97755338480f805f497299ea8",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "安装应用"
+      },
+      "密码": {
+        "sha256": "a621ab606db2a11f63edc576a729843b8269250dc324206871d90635ac5e531c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "密码"
+      },
+      "密码不正确，或该磁盘映像有额外保护，无法解锁。": {
+        "sha256": "b3176a4a1dff8132e906e3f4e82d03c2b0cce9e870959a7ba646a1255d1435ee",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "密码不对，或这个磁盘映像还有其他保护，没法解锁。"
+      },
+      "导出到…": {
+        "sha256": "ddf8a084e3955f5e4d3074d6167961ecceab794c72a76d087646678f2637474e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "导出到…"
+      },
+      "已停止": {
+        "sha256": "f006455e3baf2b0bbc0919fa635b04b9cfece6205210dac1fb6a445d3b1c2459",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已停止"
+      },
+      "已全部关联到 AZip": {
+        "sha256": "9ef5757b99a120051fbd5ddb382c53ec0f6c51e97c58a35cdcbc12819995204c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已全部设为用 AZip 打开"
+      },
+      "已全部恢复为系统默认": {
+        "sha256": "d370b6997359d7bfab6ba06d01bcee983f7a7380bbace812b763a950a202aec3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已全部恢复系统默认"
+      },
+      "已取消": {
+        "sha256": "a37778f17c5f3ee5e7c3561c4a7e82f3e8936aca7161071add9c2adac6123564",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已取消"
+      },
+      "已取消安装": {
+        "sha256": "90d0601a95eadb774ddba80d7de2d6dc101955cc15990c4ba427d46efc797888",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已取消安装"
+      },
+      "已取消解压": {
+        "sha256": "655e66e9b6f7bf73589e90602a1943ef1cf82664de1476a90bf0f7ad62df863d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已取消解压"
+      },
+      "已安装 %@": {
+        "sha256": "4de28ba5ffae5257770de4db20540bd94570cfc05827e07d68cbf0e565db219b",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已安装 %@"
+      },
+      "已安装，但无法推出磁盘映像：%@": {
+        "sha256": "4edb4b42467eb6a78d663782d3494c38b34531fe0e90dbf729d83bc8e0b618ea",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "应用已装好，但磁盘映像没能推出：%@"
+      },
+      "已将 %@ 关联到 AZip": {
+        "sha256": "93a9a0cf5aab22fdc29f0d506b1cdbc9a1814cad1804e09bbe259dca0de5216e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%@ 已设为用 AZip 打开"
+      },
+      "已将 %@ 恢复为系统默认": {
+        "sha256": "71d832877660a428d79f1a81bfe23429dc1508bb987ee036eff0777aa7ab2f3a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "%@ 已恢复系统默认"
+      },
+      "已解压到「%@」": {
+        "sha256": "0acc2ffa8357c2d22332db1481cc7e47e31f714ef7ecae2cbdfa4a5a4c3a47d7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "已解压到「%@」"
+      },
+      "应用程序已存在": {
+        "sha256": "8a2d00c2d6b4c7a66c41a171373690667e35a21d018646c3d7d6a2462adf8f64",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "应用已存在"
+      },
+      "快速安装": {
+        "sha256": "429a44ab97223e5fcc93eba92ec4a66694837092f5c9dfdda1ff9941327adec7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "快速安装"
+      },
+      "所选项目不是有效的应用程序。": {
+        "sha256": "24ee10ab2c45560dbaec4b73b2d87cc95945c939ed7562be79fbcc8dd3633047",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "选中的不是应用程序。"
+      },
+      "打开": {
+        "sha256": "c771248e511fbf9328abdf31f3f2472d14940144c3ef819c3ec3bd8c2631738e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "打开"
+      },
+      "打开…": {
+        "sha256": "3429a4778824b823c7a8e72a65d0997819d878e0605cf6c3874f7b5fd503c068",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "打开…"
+      },
+      "把应用安装到「应用程序」文件夹": {
+        "sha256": "f1a0b866b2a3c907e13161d6bb1ee0e177c46c1af1cec69aa1adb1de14cb8051",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "安装到「应用程序」文件夹"
+      },
+      "操作超时，请稍后重试。": {
+        "sha256": "2754edb6d7b27aada870bc0e9d4b628558290bc1d4b19716b86fcfbee3c8f163",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "操作超时，再试一次看看。"
+      },
+      "文件关联": {
+        "sha256": "d6a79bb83e2a06af82f0c41fd7eb1bbe1fc141a44a6931ea5fd9123447971a43",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "文件关联"
+      },
+      "无法启动系统工具。\n%@": {
+        "sha256": "55bdf685a855217f4e1ae1d9fb17f549deffe7f51c6ffc8f7b41cbc0ebc7cd5a",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "调用系统工具失败。\n%@"
+      },
+      "无法安装到 %@：%@；且无法从备份 %@ 回滚：%@": {
+        "sha256": "b37aaee6b924d35f5fff56effaffdaf0f979743e57656bd08b637875315ae58d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "安装到 %@ 失败：%@；旧版本备份留在 %@，自动还原也失败了：%@"
+      },
+      "无法将 %@ 设为默认打开方式（错误码 %d）": {
+        "sha256": "e360d0cf3eeea6aaf3ba0b99ebd0ae822029678e5aed464a6498799f29e846a3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "没能把 %@ 设为默认打开方式（错误码 %d）"
+      },
+      "无法打开文件夹": {
+        "sha256": "753e06d2b70f34db585fdd55ec07e3ab6860b1ec12262d31cb3bc69165da28e8",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "打不开这个文件夹"
+      },
+      "无法打开该磁盘映像。\n%@": {
+        "sha256": "c61fef9fffc6e75dbe03bee49a237b475faea71ff078a1485f4540fde9c209be",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "打不开这个磁盘映像。\n%@"
+      },
+      "无法打开该磁盘映像，文件可能已损坏。": {
+        "sha256": "239a41db3490aedea0997a6d860094fc97ac163e255a07b661bfb2e301e6b8e8",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "打不开这个磁盘映像，文件可能损坏了。"
+      },
+      "无法推出上一个磁盘映像：%@。将在下次打开或关闭时重试。": {
+        "sha256": "e88486e858bb06cf3c6420d80f7aa957e793b3b208dee425e8355a026f237e35",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "上一个磁盘映像还没推出：%@，稍后会自动重试。"
+      },
+      "无法推出磁盘映像：%@": {
+        "sha256": "86e1e5330712c116dc710700e41228a66b7d3cd7efa5cbac6251580c19c2fd50",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "推出磁盘映像失败：%@"
+      },
+      "无法读取目录": {
+        "sha256": "4abeac12b716c2e2c218d9fd7f30ecf835eec27033c8fb6124bb676c8838d150",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "读取文件夹失败"
+      },
+      "无法预览此文件": {
+        "sha256": "e7f5e8bc11d89a7f7eee95a19d2428e0a1f262ea047a195903956b6d237a1db6",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "无法预览这个文件"
+      },
+      "普通退出失败（%@）；强制退出失败（%@）": {
+        "sha256": "5916a71c72ecb45382338741a73bfb15b1428eecf53543ba522757783b78f3c3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "常规推出失败（%@）；强制推出也失败了（%@）"
+      },
+      "暂不支持解压 .%@ 格式": {
+        "sha256": "ef2d72befec872df2d74211fb631a2f475f8c8c20efd0f82c1c74fff08e7cdbb",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "还不支持解压 .%@ 格式"
+      },
+      "正在安装…": {
+        "sha256": "fc08f57a54c06c1217170d817136c2c6b60793b842c8a370c22134012f47c465",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "正在安装…"
+      },
+      "正在安装，请等待完成后再打开其他磁盘映像": {
+        "sha256": "0f59cfdd9ca2608d4c4d77184b75b7a9a7b4c8893b93150a221c364bcbba68be",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "正在安装应用，等装完再打开其他磁盘映像"
+      },
+      "正在安装，请等待完成后再退出": {
+        "sha256": "9c30da5e79b8c1ba13b21fca2d03d20648ea1e241af8443c3ef60949c1b903e5",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "正在安装应用，等装完再退出"
+      },
+      "正在挂载…": {
+        "sha256": "821ffb8cd6a235943a524f91fbf1148e20a69e7eef2603a70dce3fb013552aa5",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "正在打开…"
+      },
+      "此磁盘映像已加密": {
+        "sha256": "b33761e55d697dc09399f67a2f2f7e300fadf8e12530369c06da626914e8634d",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "这个磁盘映像已加密"
+      },
+      "此磁盘映像没有可安装的应用程序": {
+        "sha256": "6548554a4b1b87372526c4138996ec832e6482a1719d1f64cc6c48cc66fbf855",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "这个磁盘映像里没有可安装的应用"
+      },
+      "没有可浏览的压缩包": {
+        "sha256": "6fd6a67747115f11a998ad22f5c59f08701b18e1140819303805e2b0f795512c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "没有可浏览的压缩包"
+      },
+      "没有权限写入应用程序文件夹，请在访达中手动拖拽安装。": {
+        "sha256": "c86c0d501eabe72c5587889894ac33de73ce901a2e4ed9bace529147b4c4f4d3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "没有「应用程序」文件夹的写入权限，请在访达里手动拖进去安装。"
+      },
+      "没有权限写入解压目标文件夹": {
+        "sha256": "14c4ecc5c91615a80f9f987ee94ce50065514f505687d86b0af9111fc671d1f1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "没有目标文件夹的写入权限，没法解压到这里"
+      },
+      "版本 %@": {
+        "sha256": "8d180c91a2b143a176de047d32d7eb7f5545ad0b1b27d2b8957f2c47437e2b78",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "版本 %@"
+      },
+      "界面语言": {
+        "sha256": "3d13868593ae4eeb5881c13f68abea9a1f705df6501203a742c274ad16543de3",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "界面语言"
+      },
+      "目标位置已存在“%@”，请确认是否覆盖。": {
+        "sha256": "229f863dd2ee9c91c77123b235a69fb9628f308634ef43bd85f4761ed70733a1",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "「应用程序」里已经有「%@」了，确认要覆盖吗？"
+      },
+      "确认关联": {
+        "sha256": "357211096f78cdb88042c0f87efac67b24ae8d127c3d0fa0746eb40048d03206",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "设为默认"
+      },
+      "磁盘映像挂载与安装使用系统组件 hdiutil、ditto。": {
+        "sha256": "087fc79d2231b7553c1299c273d15823af057257d79822c81d58ddd36e55aa38",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "挂载和安装磁盘映像调用系统自带的 hdiutil 与 ditto。"
+      },
+      "简体中文": {
+        "sha256": "9937e365aaf3a0854053a3179584ad9cd82e1164ea8535b50c1e6ae7102b373c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "简体中文"
+      },
+      "致谢": {
+        "sha256": "0de1f1d0640647738ddf53eb2cd8e22eb6e41bfedbdde234e120f5ae14fb6c10",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "致谢"
+      },
+      "覆盖安装": {
+        "sha256": "799db2a8da782ee4d6ff3e719269f0c989fe5503cdfb3e8b158f58122639c3b5",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "覆盖安装"
+      },
+      "解压": {
+        "sha256": "a147ebf3581ab1ee04c2ff2b998d14b3fa687ea3b01bfc394b0024c234aef749",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压"
+      },
+      "解压到此处": {
+        "sha256": "57c0fc88d50cb4bccf6d734742d9af1199a7df7d3c2e53871cbe997d4c75aa45",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压到此处"
+      },
+      "解压失败": {
+        "sha256": "9db7221b8be91933cfa987b5d33c13fe7aa495dbb815e64bc807018510b26fd7",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压失败"
+      },
+      "解压失败：%@": {
+        "sha256": "0f1b630a762c11fae0fa4f451675f5729906e1121ea36dcf546c58b8ae1af9b4",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压失败：%@"
+      },
+      "解压完成": {
+        "sha256": "49e8128e1a96d240d457598213b130996dd62ca41de07693d83d62c34bcea373",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压完成"
+      },
+      "解压缩到…": {
+        "sha256": "8f73c35d80425915039f1a02cdab0f3723159d77745f1ff38058515484b84651",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压到…"
+      },
+      "解压能力由 macOS 自带的 bsdtar / libarchive 提供（BSD 2-Clause 许可）。": {
+        "sha256": "b4e29858c900ec420ccd8c337ccf2b78f4123d9339bfd0e731d7e20af2199087",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解压直接调用 macOS 内置的 bsdtar / libarchive（BSD 2-Clause 许可）。"
+      },
+      "解开": {
+        "sha256": "70fba17fffb72f1a38e31df23c2fd5efcf62b8c57e259b9572b97ae4048beb6e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "解锁"
+      },
+      "设置失败：%@": {
+        "sha256": "f2fe86aa3a9cd6c82d7e9888ede7df6589c4a219e55c4ed5b78a5d7a1a73df17",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "设置失败：%@"
+      },
+      "跟随系统": {
+        "sha256": "217cfe7db1e3d10a734f5a0342df7977e5c1eb3c8906b28716732f72330cf181",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "跟随系统"
+      },
+      "返回根目录": {
+        "sha256": "ddfc430459c75e74b6b7ab83f31242313d6e534d3e20afb31e85ee4c27183468",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "返回根目录"
+      },
+      "这个文件不是可挂载的磁盘映像（例如刷机镜像或分区镜像），macOS 无法打开它。": {
+        "sha256": "2bc2b4e9c9a685df0a7ff4a5a29af18744f226509801f11d11a3025a9720559e",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "这个文件不是能挂载的磁盘映像（比如刷机镜像或分区镜像），macOS 打不开它。"
+      },
+      "这个文件夹是空的": {
+        "sha256": "8c85d4db2df5c65f84ce4fb3e8b07526e82a622d36cbc9b828cebcf561930e24",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "这个文件夹是空的"
+      },
+      "退出码 %d：%@": {
+        "sha256": "7b65a08392df299bf17bdca4c23e3da725d18ad2f0081e29263f1359e7bd3469",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "退出码 %d：%@"
+      },
+      "选择目标文件夹，压缩包内容会解压到以压缩包命名的子文件夹里。": {
+        "sha256": "1a5bdbe0f2ef33e0a5b0cf4a20dbdeee29d47aa151627037666dd8e7c18be049",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "选一个保存位置，内容会解压到以压缩包命名的子文件夹里。"
+      },
+      "选择要安装的应用程序": {
+        "sha256": "5a5168febda7d5e49bb8b2f5f6cca33b30b07115a711001ebfd7b53470ef53b9",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "选择要安装的应用"
+      }
+    },
+    "Resources/zh-Hans.lproj/ServicesMenu.strings": {
+      "用 AZip 浏览压缩包": {
+        "sha256": "c111a72acf06977f17df621764b524744cfac8e5a0a05d66ec1e8840ed58af0c",
+        "updated_at": "2026-11-29T00:22:01Z",
+        "value": "用 AZip 浏览压缩包"
+      }
+    }
+  },
+  "version": 2
+}

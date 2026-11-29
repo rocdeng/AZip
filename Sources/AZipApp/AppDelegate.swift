@@ -1,4 +1,5 @@
 import AppKit
+import AZipCore
 import OSLog
 
 @MainActor
@@ -70,7 +71,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
         for url in urls {
             let ext = url.pathExtension.lowercased()
-            if ext == "dmg" {
+            if DiskImageMounter.isDiskImageFile(url) {
                 DMGSessionModel.shared.open(dmgURL: url)
             } else if ArchiveSession.supportedExtensions.contains(ext) {
                 ArchiveSession.shared.extract(url: url)

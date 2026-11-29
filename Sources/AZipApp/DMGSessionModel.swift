@@ -363,7 +363,7 @@ final class DMGSessionModel: ObservableObject {
             startInstall(entry.url, overwrite: false)
         case .file:
             // DMG 里嵌套的磁盘映像：直接用本应用接力打开。
-            if entry.url.pathExtension.lowercased() == "dmg" {
+            if DiskImageMounter.isDiskImageFile(entry.url) {
                 open(dmgURL: entry.url)
             } else {
                 NSWorkspace.shared.open(entry.url)
@@ -965,6 +965,16 @@ final class DMGSessionModel: ObservableObject {
     private func describe(_ error: Error) -> String {
         switch error {
         case MountError.toolFailed(_, let message):
+            // `.img` 常被 macOS 归为磁盘映像，但其中的分区/刷机镜像没有文件系统，
+            // hdiutil 只会报一句「无可装载的文件系统」，对用户没有指导意义。
+            let lowered = message.lowercased()
+            if lowered.contains("no mountable file systems")
+                || message.contains("无可装载的文件系统") {
+                return NSLocalizedString(
+                    "这个文件不是可挂载的磁盘映像（例如刷机镜像或分区镜像），macOS 无法打开它。",
+                    comment: ""
+                )
+            }
             return String(
                 format: NSLocalizedString("无法打开该磁盘映像。\n%@", comment: ""),
                 message

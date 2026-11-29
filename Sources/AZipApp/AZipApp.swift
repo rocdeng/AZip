@@ -1,3 +1,4 @@
+import AZipCore
 import SwiftUI
 
 @main
@@ -20,7 +21,7 @@ struct AZipApp: App {
             CommandGroup(replacing: .newItem) {
                 Button(NSLocalizedString("打开…", comment: "")) {
                     OpenPanel.openDMG { url in
-                        if url.pathExtension.lowercased() == "dmg" {
+                        if DiskImageMounter.isDiskImageFile(url) {
                             model.open(dmgURL: url)
                         } else {
                             ArchiveSession.shared.extract(url: url)

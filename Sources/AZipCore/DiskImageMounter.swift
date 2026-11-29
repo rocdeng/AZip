@@ -20,6 +20,17 @@ public enum MountError: Error, Sendable {
 public enum DiskImageMounter {
     private static let hdiutil = "/usr/bin/hdiutil"
 
+    /// 按磁盘映像方式打开的扩展名。
+    /// macOS 会把 `.img` 识别为 `com.apple.disk-image-udif` 并派发给本应用：
+    /// 其中一部分是可挂载的原始映像，交给 `hdiutil` 尝试；
+    /// 不可挂载的（如 Android 刷机分区镜像）会走到错误路径给出明确提示。
+    public static let supportedExtensions: Set<String> = ["dmg", "img"]
+
+    public static func isDiskImageFile(_ url: URL) -> Bool {
+        supportedExtensions.contains(url.pathExtension.lowercased())
+    }
+
+
     /// 快速检查文件头是否带有 Apple 加密磁盘映像魔数（`encrcdsa` / `cdsaencr`）。
     public static func hasEncryptedMagic(_ dmgURL: URL) -> Bool {
         guard let handle = try? FileHandle(forReadingFrom: dmgURL) else { return false }

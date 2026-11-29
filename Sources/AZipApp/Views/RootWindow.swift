@@ -290,11 +290,12 @@ struct RootWindow: View {
             }
             guard let url else { return }
             let ext = url.pathExtension.lowercased()
-            guard ext == "dmg" || ArchiveSession.supportedExtensions.contains(ext) else {
+            guard DiskImageMounter.isDiskImageFile(url)
+                || ArchiveSession.supportedExtensions.contains(ext) else {
                 return
             }
             Task { @MainActor in
-                if ext == "dmg" {
+                if DiskImageMounter.isDiskImageFile(url) {
                     DMGSessionModel.shared.open(dmgURL: url)
                 } else {
                     ArchiveSession.shared.extract(url: url)

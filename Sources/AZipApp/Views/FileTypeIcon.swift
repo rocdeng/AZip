@@ -38,6 +38,7 @@ struct FileTypeIconStyle: Sendable {
         case "sz":   return FileTypeIconStyle("SNAPPY", "SN", 0xC9A24A)
         case "wim":  return FileTypeIconStyle("WIM", "WIM", 0xB06A32)
         case "dmg":  return FileTypeIconStyle("DMG", "DMG", 0x4A4E57, isDisc: true)
+        case "img":  return FileTypeIconStyle("IMG", "IMG", 0x4A4E57, isDisc: true)
         case "iso":  return FileTypeIconStyle("ISO", "ISO", 0x6A707A, isDisc: true)
         default:     return nil
         }
