@@ -14,7 +14,11 @@ struct RootWindow: View {
         // 这里不再放任何不透明或材质背景，否则会盖住底层的 behindWindow 模糊。
         Group {
             // 解压进度只由独立浮窗展示，主窗口内不再挂第二份。
-            if browse.isActive {
+            if model.isInstalling {
+                // 安装同样只由独立浮窗展示。主窗口可能被点 Dock 图标等方式
+                // 重新唤醒，这里保持空白，避免安装栏和提示条露在浮窗后面。
+                Color.clear
+            } else if browse.isActive {
                 BrowseView(session: browse, onClose: {
                     // 直接退出：先关浏览会经过 idle 分支，窗口会闪一下设置界面。
                     browse.close()
@@ -49,8 +53,8 @@ struct RootWindow: View {
                     }
                     let showsSettings = isSettingsPage
                     if !showsSettings { Self.settingsPlacedWindow = nil }
-                    if archive.job != nil {
-                        // 解压由独立浮窗承载，主窗口不露面。
+                    if archive.job != nil || model.isInstalling {
+                        // 解压/安装由独立浮窗承载，主窗口不露面。
                         window.orderOut(nil)
                     } else if isArchiveFlow {
                         // 检测加密、等密码期间只保持透明，不能 orderOut：
@@ -105,7 +109,7 @@ struct RootWindow: View {
         )
         .background { navigationShortcuts }
         .overlay(alignment: .top) {
-            if let banner = model.banner {
+            if !model.isInstalling, let banner = model.banner {
                 Text(banner.text)
                     .font(.system(size: 11))
                     .foregroundStyle(banner.isError ? Color.red : Color.primary)

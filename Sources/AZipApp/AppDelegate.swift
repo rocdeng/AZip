@@ -79,6 +79,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    /// 安装期间点 Dock 图标不应把主窗口重新唤醒，
+    /// 否则空的安装栏会露在进度浮窗后面。
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        !DMGSessionModel.shared.isInstalling
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         // 用户关掉主窗口即退出（设置窗口和 DMG 浏览共用一个主窗口）。
         // 解压/安装的进度浮窗是独立窗口，其关闭不会触发这里。
