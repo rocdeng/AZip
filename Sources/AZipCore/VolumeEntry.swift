@@ -127,3 +127,15 @@ public enum VolumeScanner {
         }
     }
 }
+
+public extension VolumeEntry {
+    /// 是否是 DMG 里的「Applications -> /Applications」快捷方式。
+    /// 只有它需要接收「把 App 拖过来」的投放。
+    var isApplicationsShortcut: Bool {
+        guard kind == .symbolicLink else { return false }
+        guard let target = try? FileManager.default.destinationOfSymbolicLink(atPath: url.path) else {
+            return false
+        }
+        return (target as NSString).standardizingPath == "/Applications"
+    }
+}

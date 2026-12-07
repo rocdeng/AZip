@@ -380,9 +380,18 @@ struct RootWindow: View {
             )
         case let .browsing(entries, layout):
             if let layout, model.navigationStack.isEmpty {
-                LayoutContentView(layout: layout, entries: entries, onOpen: model.enter)
+                LayoutContentView(
+                    layout: layout,
+                    entries: entries,
+                    onOpen: model.enter,
+                    onInstallDroppedApp: model.installDroppedApp
+                )
             } else {
-                GridContentView(entries: entries, onOpen: model.enter)
+                GridContentView(
+                    entries: entries,
+                    onOpen: model.enter,
+                    onInstallDroppedApp: model.installDroppedApp
+                )
             }
         case .installing:
             // 安装进度由独立浮窗展示；主窗口保持空白且会主动隐藏，

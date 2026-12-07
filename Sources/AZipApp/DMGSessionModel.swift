@@ -518,6 +518,17 @@ final class DMGSessionModel: ObservableObject {
         return best.app
     }
 
+    /// 把 App 从 DMG 窗口拖到「Applications」快捷方式上时直接安装。
+    func installDroppedApp(_ appURL: URL) {
+        guard !isInstallInFlight else { return }
+        guard appURL.pathExtension.lowercased() == "app" else { return }
+        // 只接受当前挂载卷内的 App，避免把任意路径的外部应用装进来。
+        guard let mount,
+              appURL.standardizedFileURL.path
+                .hasPrefix(mount.mountPoint.standardizedFileURL.path + "/") else { return }
+        startInstall(appURL, overwrite: false)
+    }
+
     /// 由选择面板直接指定要安装的应用（不再重复弹面板）。
     func installDirectly(_ entry: VolumeEntry) {
         guard !isInstallInFlight else { return }

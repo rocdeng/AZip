@@ -1,6 +1,8 @@
 import AppKit
 import AZipCore
+import OSLog
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct FileTile: View {
     let entry: VolumeEntry
@@ -8,6 +10,8 @@ struct FileTile: View {
     /// DMG 背景图有深有浅，标签颜色必须由背景亮度决定，
     /// 不能跟随系统外观（否则白底图上会出现白字）。
     var labelColor: Color = .primary
+    /// 仅「Applications」快捷方式设置：把 App 拖到它上面时直接安装。
+    var onDropApp: (@MainActor @Sendable (URL) -> Void)?
     let onOpen: () -> Void
 
     @State private var isHovering = false
@@ -92,9 +96,44 @@ struct FileTile: View {
             .onDrag {
                 // 拖放安装不走「快速安装」，这里登记一次，用于装完后按开关清理 dmg。
                 DMGSessionModel.shared.noteDragInstall(of: entry)
-                return NSItemProvider(contentsOf: entry.url) ?? NSItemProvider()
+                // 显式提供 file URL：`NSItemProvider(contentsOf:)` 对 `.app` 包
+                // 只登记了 bundle 类型，接收方按 `public.file-url` 取数据会拿到 nil。
+                let provider = NSItemProvider()
+                provider.registerItem(forTypeIdentifier: UTType.fileURL.identifier) { completion, _, _ in
+                    completion?(entry.url as NSURL, nil)
+                }
+                return provider
             }
             .help(entry.name)
+            .appDropTarget(onDropApp)
+    }
+}
+
+/// 只在「Applications」快捷方式上启用：接收拖入的 `.app` 并交给安装流程。
+/// 未启用时返回原视图，避免普通图标吞掉拖放事件。
+private extension View {
+    @ViewBuilder
+    func appDropTarget(_ handler: (@MainActor @Sendable (URL) -> Void)?) -> some View {
+        if let handler {
+            onDrop(of: [.fileURL], isTargeted: nil) { providers in
+                guard let provider = providers.first else { return false }
+                provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { item, _ in
+                    let url: URL?
+                    if let data = item as? Data {
+                        url = URL(dataRepresentation: data, relativeTo: nil)
+                    } else if let nsURL = item as? NSURL {
+                        url = nsURL as URL
+                    } else {
+                        url = nil
+                    }
+                    guard let url, url.pathExtension.lowercased() == "app" else { return }
+                    Task { @MainActor in handler(url) }
+                }
+                return true
+            }
+        } else {
+            self
+        }
     }
 }
 

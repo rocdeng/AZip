@@ -6,6 +6,8 @@ struct LayoutContentView: View {
     let layout: DMGWindowLayout
     let entries: [VolumeEntry]
     let onOpen: (VolumeEntry) -> Void
+    /// 把 App 拖到「Applications」快捷方式上时直接安装。
+    var onInstallDroppedApp: (@MainActor @Sendable (URL) -> Void)? = nil
 
     private var positionedEntries: [VolumeEntry] {
         entries.filter { layout.iconPositions[$0.name] != nil }
@@ -28,7 +30,12 @@ struct LayoutContentView: View {
 
             ForEach(positionedEntries) { entry in
                 let point = layout.iconPositions[entry.name] ?? .zero
-                FileTile(entry: entry, iconSize: layout.iconSize, labelColor: labelColor) {
+                FileTile(
+                    entry: entry,
+                    iconSize: layout.iconSize,
+                    labelColor: labelColor,
+                    onDropApp: entry.isApplicationsShortcut ? onInstallDroppedApp : nil
+                ) {
                     onOpen(entry)
                 }
                 .position(x: point.x, y: point.y)
@@ -44,7 +51,11 @@ struct LayoutContentView: View {
                         spacing: 16
                     ) {
                         ForEach(unpositionedEntries) { entry in
-                            FileTile(entry: entry, iconSize: layout.iconSize) {
+                            FileTile(
+                                entry: entry,
+                                iconSize: layout.iconSize,
+                                onDropApp: entry.isApplicationsShortcut ? onInstallDroppedApp : nil
+                            ) {
                                 onOpen(entry)
                             }
                         }
