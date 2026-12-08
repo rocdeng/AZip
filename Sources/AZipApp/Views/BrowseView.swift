@@ -28,16 +28,14 @@ struct BrowseView: View {
             } label: {
                 Image(systemName: "chevron.up")
                     .font(.system(size: 11, weight: .semibold))
-                    .frame(width: 26, height: 22)
-                    .glassCapsule()
+                    .frame(width: 28, height: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlassCapsuleButtonStyle())
             .disabled(!session.canGoUp)
-            .opacity(session.canGoUp ? 1 : 0.45)
             .help(NSLocalizedString("上一级", comment: ""))
 
             Text(pathText)
-                .font(.system(size: 12, weight: .medium))
+                .font(AZipFont.bodyMedium)
                 .lineLimit(1)
                 .truncationMode(.middle)
 
@@ -68,7 +66,7 @@ struct BrowseView: View {
                     .font(.system(size: 22))
                     .foregroundStyle(.secondary)
                 Text(error)
-                    .font(.system(size: 11))
+                    .font(AZipFont.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 30)
@@ -76,7 +74,7 @@ struct BrowseView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if session.visibleEntries.isEmpty && !session.isLoading {
             Text(NSLocalizedString("这个文件夹是空的", comment: ""))
-                .font(.system(size: 12))
+                .font(AZipFont.subheadline)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -112,24 +110,22 @@ struct BrowseView: View {
                 chooseDestination()
             } label: {
                 Label(NSLocalizedString("解压缩到…", comment: ""), systemImage: "square.and.arrow.down")
-                    .font(.system(size: 13, weight: .medium))
+                    .font(AZipFont.buttonProminent)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)
-                    .glassCapsule()
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlassCapsuleButtonStyle(prominent: true))
             .disabled(session.isExtractingAll)
 
             Spacer()
 
             Button(action: onClose) {
                 Text(NSLocalizedString("关闭", comment: ""))
-                    .font(.system(size: 13, weight: .medium))
+                    .font(AZipFont.button)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 7)
-                    .glassCapsule()
             }
-            .buttonStyle(.plain)
+            .buttonStyle(GlassCapsuleButtonStyle())
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -183,42 +179,7 @@ struct BrowseView: View {
 }
 
 
-/// 统一的毛玻璃胶囊按钮外观。
-private struct GlassCapsuleStyle: ViewModifier {
-    func body(content: Content) -> some View {
-        content
-            .background(
-                Capsule()
-                    .fill(.ultraThinMaterial)
-                    .overlay(
-                        Capsule().fill(
-                            LinearGradient(
-                                colors: [.white.opacity(0.22), .white.opacity(0.04)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        )
-                    )
-            )
-            .overlay(
-                Capsule().strokeBorder(
-                    LinearGradient(
-                        colors: [.white.opacity(0.85), .white.opacity(0.16)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    ),
-                    lineWidth: 1
-                )
-            )
-            .shadow(color: .black.opacity(0.08), radius: 6, y: 2)
-    }
-}
 
-extension View {
-    func glassCapsule() -> some View {
-        modifier(GlassCapsuleStyle())
-    }
-}
 
 
 /// 图标按「目录 / 扩展名」缓存：NSWorkspace 取图标开销不小，
@@ -281,7 +242,7 @@ private struct BrowseRow: View, Equatable {
                 }
 
             Text(entry.name)
-                .font(.system(size: 13))
+                .font(AZipFont.body)
                 .lineLimit(1)
                 .truncationMode(.middle)
 
@@ -289,7 +250,7 @@ private struct BrowseRow: View, Equatable {
 
             if !entry.isDirectory {
                 Text(ByteCountFormatter.string(fromByteCount: entry.size, countStyle: .file))
-                    .font(.system(size: 11))
+                    .font(AZipFont.caption)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                     .frame(width: 76, alignment: .trailing)
@@ -297,7 +258,7 @@ private struct BrowseRow: View, Equatable {
 
             if let date = entry.modified {
                 Text(formatted(date))
-                    .font(.system(size: 11))
+                    .font(AZipFont.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .fixedSize(horizontal: true, vertical: false)

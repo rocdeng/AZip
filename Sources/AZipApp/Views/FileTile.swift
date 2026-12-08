@@ -77,7 +77,7 @@ struct FileTile: View {
             .frame(width: iconSize, height: iconSize)
             .overlay(alignment: .top) {
                 Text(displayName)
-                    .font(.system(size: 11))
+                    .font(AZipFont.caption)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(labelColor)
@@ -94,7 +94,7 @@ struct FileTile: View {
             .onHover { isHovering = $0 }
             .onTapGesture(count: 2, perform: onOpen)
             .onDrag {
-                // 拖放安装不走「快速安装」，这里登记一次，用于装完后按开关清理 dmg。
+                // 拖放安装不走「极速安装」，这里登记一次，用于装完后按开关清理 dmg。
                 DMGSessionModel.shared.noteDragInstall(of: entry)
                 // 显式提供 file URL：`NSItemProvider(contentsOf:)` 对 `.app` 包
                 // 只登记了 bundle 类型，接收方按 `public.file-url` 取数据会拿到 nil。

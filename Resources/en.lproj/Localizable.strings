@@ -146,6 +146,6 @@
 "选择目标文件夹，压缩包内容会解压到以压缩包命名的子文件夹里。" = "Choose a folder. Files will be extracted into a subfolder named after the archive.";
 "没有可浏览的压缩包" = "No archive to browse";
 "AZip - 浏览 %@" = "Browsing %@";
-"快速安装" = "Quick Install";
+"极速安装" = "Instant Install";
 "无法预览此文件" = "Can't preview this file";
 "%@ · 无法预览此类型" = "%@ · Preview not available";

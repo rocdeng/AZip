@@ -10,7 +10,7 @@ struct InstallTargetSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(NSLocalizedString("选择要安装的应用程序", comment: ""))
-                .font(.headline)
+                .font(AZipFont.windowTitle)
 
             List(entries) { entry in
                 Button {
@@ -21,6 +21,7 @@ struct InstallTargetSheet: View {
                             .resizable()
                             .frame(width: 32, height: 32)
                         Text(entry.name)
+                            .font(AZipFont.body)
                         Spacer()
                     }
                     .contentShape(Rectangle())

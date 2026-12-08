@@ -30,3 +30,11 @@
    python3 .humanizer/mark.py mark-strings
    python3 .humanizer/mark.py pending
    ```
+
+## 界面风格与玻璃材质规范
+
+- 所有界面、窗口、浮窗与控件开发必须严格遵守 `docs/UI_STYLE_GUIDE.md`。
+- 视觉规范的唯一代码实现位于 `Sources/AZipApp/Views/GlassDesignSystem.swift`：
+  - **macOS 27.0+** 使用原生液态玻璃（`NSGlassEffectView` / `.glassEffect(...)`）。
+  - **低于 macOS 27.0** 使用深浅色自适应且兜底「降低透明度」的自绘毛玻璃。
+  - **字体与字号**统一使用 `AZipFont`，**圆角**统一使用 `AZipMetrics`，禁止在业务视图中散落硬编码字号或重复手写玻璃样式。

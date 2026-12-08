@@ -17,16 +17,16 @@ struct AboutView: View {
                 .padding(.top, 26)
 
             Text("AZip")
-                .font(.system(size: 22, weight: .semibold))
+                .font(AZipFont.heroTitle)
                 .padding(.top, 10)
 
             Text(String(format: NSLocalizedString("版本 %@", comment: ""), version))
-                .font(.system(size: 11))
+                .font(AZipFont.caption)
                 .foregroundStyle(.secondary)
                 .padding(.top, 2)
 
             Text(NSLocalizedString("双击磁盘映像一键安装应用，双击压缩包直接解压。", comment: ""))
-                .font(.system(size: 11))
+                .font(AZipFont.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -35,20 +35,20 @@ struct AboutView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text(NSLocalizedString("作者", comment: ""))
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(AZipFont.bodyMedium)
                 Text("dengpeng")
-                    .font(.system(size: 11))
+                    .font(AZipFont.subheadline)
                     .foregroundStyle(.secondary)
 
                 Text(NSLocalizedString("致谢", comment: ""))
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(AZipFont.bodyMedium)
                     .padding(.top, 4)
                 Text(NSLocalizedString("解压能力由 macOS 自带的 bsdtar / libarchive 提供（BSD 2-Clause 许可）。", comment: ""))
-                    .font(.system(size: 11))
+                    .font(AZipFont.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(NSLocalizedString("磁盘映像挂载与安装使用系统组件 hdiutil、ditto。", comment: ""))
-                    .font(.system(size: 11))
+                    .font(AZipFont.subheadline)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

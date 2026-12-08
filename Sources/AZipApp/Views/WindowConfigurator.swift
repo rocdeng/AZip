@@ -167,46 +167,11 @@ struct WindowConfigurator: NSViewRepresentable {
         )
     }
 
-    /// 把唯一一个 `NSVisualEffectView` 铺在 SwiftUI 宿主视图**之下**。
-    ///
-    /// 关键：材质视图不能作为 `contentView`（`NSHostingView`）的子视图添加——
-    /// 子视图绘制在父视图自身内容之上，会把 SwiftUI 画的内容整个盖住。
-    /// 正确做法是加到 `contentView.superview`（`NSThemeFrame`）里、`contentView` 之下。
+    /// 把唯一一个玻璃背景视图（macOS 27+ 原生液态玻璃 / 低版本自绘毛玻璃）
+    /// 铺在 SwiftUI 宿主视图**之下**。
     @MainActor
     private func installVisualEffectView(in window: NSWindow) {
-        guard let contentView = window.contentView else { return }
-
-        // 宿主视图不能自己画不透明底色，否则会盖住底层材质。
-        contentView.wantsLayer = true
-        contentView.layer?.backgroundColor = NSColor.clear.cgColor
-
-        let host = contentView.superview ?? contentView
-        let frameInHost = contentView.convert(contentView.bounds, to: host)
-
-        // 幂等：重复进入 `updateNSView` 时复用已安装的材质视图。
-        // 不用 Auto Layout：宿主视图不参与其子视图的约束布局，约束会留下 0×0。
-        let effectView: NSVisualEffectView
-        if let existing = host.subviews.compactMap({ $0 as? NSVisualEffectView }).first {
-            effectView = existing
-        } else {
-            effectView = NSVisualEffectView(frame: frameInHost)
-            host.addSubview(effectView, positioned: .below, relativeTo: contentView)
-        }
-        effectView.frame = frameInHost
-        effectView.autoresizingMask = [.width, .height]
-
-        effectView.material = .hudWindow
-        // `.behindWindow` 采样窗口背后的桌面/其他应用并模糊，文字不可读但颜色可见。
-        effectView.blendingMode = .behindWindow
-        // `.active` 固定渲染；`followsWindowActiveState` 在应用非前台时会退化。
-        effectView.state = .active
-        // 用户实拖校准值：再低就太透，1.0 偏实。
-        effectView.alphaValue = 0.99
-        // 材质视图自己裁圆角，透明窗口下才能露出圆角。
-        effectView.wantsLayer = true
-        effectView.layer?.cornerRadius = 14
-        effectView.layer?.cornerCurve = .continuous
-        effectView.layer?.masksToBounds = true
+        GlassWindowSurface.installWindowBackground(in: window)
     }
 }
 

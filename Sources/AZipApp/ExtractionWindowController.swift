@@ -10,7 +10,7 @@ final class ExtractionWindowController {
     private var moveObserver: NSObjectProtocol?
     private static let frameKey = "extractionPanel"
 
-    private let panelSize = NSSize(width: 380, height: 84)
+    private let panelSize = NSSize(width: 380, height: 88)
 
     func show(over windowToHide: NSWindow? = nil) {
         if let windowToHide {
@@ -43,28 +43,11 @@ final class ExtractionWindowController {
         panel.isMovableByWindowBackground = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
 
-        let container = NSView(frame: NSRect(origin: .zero, size: panelSize))
-        container.wantsLayer = true
-        container.layer?.cornerRadius = 14
-        container.layer?.cornerCurve = .continuous
-        container.layer?.masksToBounds = true
-
-        let effect = NSVisualEffectView(frame: container.bounds)
-        effect.autoresizingMask = [.width, .height]
-        effect.material = .hudWindow
-        effect.blendingMode = .behindWindow
-        effect.state = .active
-        effect.alphaValue = 0.99
-        container.addSubview(effect)
-
         let host = NSHostingView(rootView: ExtractionPanel())
-        host.frame = container.bounds
-        host.autoresizingMask = [.width, .height]
-        host.wantsLayer = true
-        host.layer?.backgroundColor = NSColor.clear.cgColor
-        container.addSubview(host)
-
-        panel.contentView = container
+        panel.contentView = GlassWindowSurface.makeFloatingPanelContainer(
+            size: panelSize,
+            hostingView: host
+        )
         WindowFrameMemory.place(panel, key: Self.frameKey, centeredOn: windowToHide)
         panel.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -119,6 +102,6 @@ struct ExtractionPanel: View {
         }
         .id(model.language)
         .environment(\.locale, model.language.locale)
-        .frame(width: 380, height: 84)
+        .frame(width: 380, height: 88)
     }
 }

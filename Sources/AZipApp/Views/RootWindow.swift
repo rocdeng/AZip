@@ -111,11 +111,11 @@ struct RootWindow: View {
         .overlay(alignment: .top) {
             if !model.isInstalling, let banner = model.banner {
                 Text(banner.text)
-                    .font(.system(size: 11))
+                    .font(AZipFont.caption)
                     .foregroundStyle(banner.isError ? Color.red : Color.primary)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 7)
-                    .background(.ultraThinMaterial, in: Capsule())
+                    .glassBanner()
                     .padding(.top, 52)
                     .onTapGesture { model.banner = nil }
             }
@@ -404,7 +404,7 @@ struct RootWindow: View {
 
     private func placeholder(_ text: String) -> some View {
         Text(text)
-            .font(.system(size: 13))
+            .font(AZipFont.body)
             .foregroundStyle(.secondary)
             .multilineTextAlignment(.center)
             .padding(24)

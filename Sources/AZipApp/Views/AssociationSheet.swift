@@ -13,7 +13,7 @@ struct AssociationSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Text(NSLocalizedString("关联文件格式", comment: ""))
-                .font(.system(size: 15, weight: .semibold))
+                .font(AZipFont.windowTitle)
 
             HStack(spacing: 12) {
                 Image(nsImage: NSWorkspace.shared.icon(for: .diskImage))
@@ -22,9 +22,9 @@ struct AssociationSheet: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(NSLocalizedString("DMG 磁盘映像", comment: ""))
-                        .font(.system(size: 13))
+                        .font(AZipFont.body)
                     Text(".dmg")
-                        .font(.system(size: 11))
+                        .font(AZipFont.caption)
                         .foregroundStyle(.secondary)
                 }
 
@@ -34,16 +34,16 @@ struct AssociationSheet: View {
                     .labelsHidden()
             }
             .padding(10)
-            .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
+            .glassInsetCard(cornerRadius: AZipMetrics.controlCornerRadius)
 
             Text(NSLocalizedString("勾选后，双击 .dmg 文件将由 AZip 打开。之后可在设置中修改。", comment: ""))
-                .font(.system(size: 11))
+                .font(AZipFont.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
             if let errorText {
                 Text(errorText)
-                    .font(.system(size: 11))
+                    .font(AZipFont.caption)
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
             }

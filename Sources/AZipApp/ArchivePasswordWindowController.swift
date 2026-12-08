@@ -40,12 +40,11 @@ final class ArchivePasswordWindowController {
 
         // 每次重建内容：密码错误重试时要用新的 message，
         // 复用旧的 hosting 视图会继续显示上一轮内容。
-        let container = makeContainer()
         let hosting = NSHostingView(rootView: view)
-        hosting.frame = container.bounds
-        hosting.autoresizingMask = [.width, .height]
-        container.addSubview(hosting)
-        window.contentView = container
+        window.contentView = GlassWindowSurface.makeFloatingPanelContainer(
+            size: size,
+            hostingView: hosting
+        )
 
         window.setContentSize(size)
         if !window.isVisible { window.center() }
@@ -138,22 +137,6 @@ final class ArchivePasswordWindowController {
         return window
     }
 
-    private func makeContainer() -> NSView {
-        let container = NSView(frame: NSRect(origin: .zero, size: size))
-        container.wantsLayer = true
-        container.layer?.cornerRadius = 14
-        container.layer?.cornerCurve = .continuous
-        container.layer?.masksToBounds = true
-
-        let effect = NSVisualEffectView(frame: container.bounds)
-        effect.autoresizingMask = [.width, .height]
-        effect.material = .hudWindow
-        effect.blendingMode = .behindWindow
-        effect.state = .active
-        effect.alphaValue = 0.99
-        container.addSubview(effect)
-        return container
-    }
 }
 
 

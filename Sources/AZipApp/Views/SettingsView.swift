@@ -7,6 +7,8 @@ struct SettingsView: View {
     var body: some View {
         AssociationSettingsPane()
             .frame(width: 520, height: 600)
+            .clipShape(RoundedRectangle(cornerRadius: AZipMetrics.windowCornerRadius, style: .continuous))
+            .background(WindowConfigurator(title: "AZip"))
     }
 }
 
@@ -24,7 +26,7 @@ struct AssociationSettingsPane: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(NSLocalizedString("文件关联", comment: ""))
-                .font(.system(size: 13, weight: .semibold))
+                .font(AZipFont.windowTitle)
                 .padding(.horizontal, 22)
                 .padding(.top, 26)
                 .padding(.bottom, 8)
@@ -37,19 +39,12 @@ struct AssociationSettingsPane: View {
                     row(for: type)
                     if index < FileAssociationService.supportedTypes.count - 1 {
                         Divider()
-                            .opacity(0.12)
+                            .opacity(0.16)
                             .padding(.leading, 54)
                     }
                 }
             }
-            .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(.ultraThinMaterial)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .strokeBorder(.white.opacity(0.16), lineWidth: 1)
-            )
+            .glassInsetCard()
             .padding(.horizontal, 18)
 
             optionRow
@@ -89,9 +84,9 @@ struct AssociationSettingsPane: View {
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(type.label)
-                    .font(.system(size: 12))
+                    .font(AZipFont.body)
                 Text(type.fileExtensions.map { ".\($0)" }.joined(separator: "  "))
-                    .font(.system(size: 10))
+                    .font(AZipFont.caption)
                     .foregroundStyle(.secondary)
             }
 
@@ -113,13 +108,13 @@ struct AssociationSettingsPane: View {
                 isOn: $deleteArchiveAfterExtraction
             )
             .toggleStyle(.checkbox)
-            .font(.system(size: 11))
+            .font(AZipFont.subheadline)
 
             Spacer()
 
             HStack(spacing: 6) {
                 Text(NSLocalizedString("界面语言", comment: ""))
-                    .font(.system(size: 11))
+                    .font(AZipFont.subheadline)
                     .foregroundStyle(.secondary)
 
                 Picker("", selection: $model.language) {
@@ -140,7 +135,7 @@ struct AssociationSettingsPane: View {
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(NSLocalizedString("勾选后，双击对应文件将由 AZip 打开。", comment: ""))
-                .font(.system(size: 10))
+                .font(AZipFont.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -157,7 +152,7 @@ struct AssociationSettingsPane: View {
 
                 if let message {
                     Text(message)
-                        .font(.system(size: 10))
+                        .font(AZipFont.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
                 }

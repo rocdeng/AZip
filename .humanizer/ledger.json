@@ -1,24 +1,24 @@
 {
   "files": {
     "Resources/en.lproj/Localizable.strings": {
-      "sha256": "bab7c25421421a6ce1997376ab2494100a05cae1b78bcd241a6ed525f28b1331",
+      "sha256": "c33bb2e0faee0bc45e3a3ac07bb0e9d3d591ef6f4e2f9c1715edd0eb78b3c751",
       "total_strings": 120,
-      "updated_at": "2026-11-29T00:22:01Z"
+      "updated_at": "2026-12-08T08:37:47Z"
     },
     "Resources/en.lproj/ServicesMenu.strings": {
       "sha256": "792868b6b87b4b517a225c5e303fd3f180f90295902f9746041fc478090a2350",
       "total_strings": 1,
-      "updated_at": "2026-11-29T00:22:01Z"
+      "updated_at": "2026-12-08T08:37:47Z"
     },
     "Resources/zh-Hans.lproj/Localizable.strings": {
-      "sha256": "000ba44c3a89cdc31e090305ec04d37d0744ed8cfbbc056b4ac95563263f2c23",
+      "sha256": "7b6c04b6f5682ccf7555048848c76bd7d58701a4f2baf8df62aff3c05f75a13d",
       "total_strings": 120,
-      "updated_at": "2026-11-29T00:22:01Z"
+      "updated_at": "2026-12-08T08:37:47Z"
     },
     "Resources/zh-Hans.lproj/ServicesMenu.strings": {
       "sha256": "2079cd7e7748a76ba00ee9d570429be3085b055fde2ff4002f722905b0029bcb",
       "total_strings": 1,
-      "updated_at": "2026-11-29T00:22:01Z"
+      "updated_at": "2026-12-08T08:37:47Z"
     }
   },
   "strings": {
@@ -363,11 +363,6 @@
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "App Already Exists"
       },
-      "快速安装": {
-        "sha256": "eed87f5100f03ee34a783e8a21f7ee24a5573aa944a4e73a1da9ab293a891cc1",
-        "updated_at": "2026-11-29T00:22:01Z",
-        "value": "Quick Install"
-      },
       "所选项目不是有效的应用程序。": {
         "sha256": "db9f6eb934e11ec4b8ceb8b60719e61a332a1f5ee722269ac78372bd7da99c6f",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -457,6 +452,11 @@
         "sha256": "a221cf8ad6646d3ef047f46afb96eba08ed90fecc8792c23e01246f1cfd297a9",
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "AZip doesn't support .%@ archives yet"
+      },
+      "极速安装": {
+        "sha256": "0b80b99eb9cc64104720c5f288a02acbc5a5cbae4eae68ebf9e92873f26be1d1",
+        "updated_at": "2026-12-08T08:37:47Z",
+        "value": "Instant Install"
       },
       "正在安装…": {
         "sha256": "530bcc355f0a3cd6a75a5216f1648e3dc48da5615ee41f56e033f4732982a3df",
@@ -972,11 +972,6 @@
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "应用已存在"
       },
-      "快速安装": {
-        "sha256": "429a44ab97223e5fcc93eba92ec4a66694837092f5c9dfdda1ff9941327adec7",
-        "updated_at": "2026-11-29T00:22:01Z",
-        "value": "快速安装"
-      },
       "所选项目不是有效的应用程序。": {
         "sha256": "24ee10ab2c45560dbaec4b73b2d87cc95945c939ed7562be79fbcc8dd3633047",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -1066,6 +1061,11 @@
         "sha256": "ef2d72befec872df2d74211fb631a2f475f8c8c20efd0f82c1c74fff08e7cdbb",
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "还不支持解压 .%@ 格式"
+      },
+      "极速安装": {
+        "sha256": "f9c57490d19bf26379420819146a6a7a6ebb5bdb07f520f28654cc46b46e30a2",
+        "updated_at": "2026-12-08T08:37:47Z",
+        "value": "极速安装"
       },
       "正在安装…": {
         "sha256": "fc08f57a54c06c1217170d817136c2c6b60793b842c8a370c22134012f47c465",

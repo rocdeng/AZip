@@ -11,9 +11,16 @@ struct PasswordPromptView: View {
     let onSubmit: (String) -> Void
     let onCancel: () -> Void
 
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     @State private var password = ""
     @State private var isRevealed = false
     @FocusState private var isFocused: Bool
+
+    private let fieldShape = RoundedRectangle(
+        cornerRadius: AZipMetrics.controlCornerRadius,
+        style: .continuous
+    )
 
     var body: some View {
         VStack(spacing: 10) {
@@ -22,10 +29,10 @@ struct PasswordPromptView: View {
                 .foregroundStyle(.secondary)
 
             Text(title)
-                .font(.system(size: 13, weight: .semibold))
+                .font(AZipFont.windowTitle)
 
             Text(fileName)
-                .font(.system(size: 11))
+                .font(AZipFont.caption)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
@@ -39,7 +46,7 @@ struct PasswordPromptView: View {
                     }
                 }
                 .textFieldStyle(.plain)
-                .font(.system(size: 12))
+                .font(AZipFont.subheadline)
                 .focused($isFocused)
                 .onSubmit(submit)
 
@@ -55,15 +62,13 @@ struct PasswordPromptView: View {
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 7)
-            .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(Color.black.opacity(0.28))
-            )
+            .background(fieldShape.fill(fieldBackground))
+            .overlay(fieldShape.strokeBorder(fieldBorder, lineWidth: isFocused ? 1.5 : 1))
             .frame(maxWidth: 224)
 
             if let message {
                 Text(message)
-                    .font(.system(size: 10))
+                    .font(AZipFont.caption)
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
@@ -71,11 +76,11 @@ struct PasswordPromptView: View {
 
             HStack(spacing: 11) {
                 Button(NSLocalizedString("取消", comment: ""), action: onCancel)
-                    .buttonStyle(PasswordActionButtonStyle(prominent: false))
+                    .buttonStyle(GlassActionButtonStyle(prominent: false))
                     .keyboardShortcut(.cancelAction)
 
                 Button(submitTitle, action: submit)
-                    .buttonStyle(PasswordActionButtonStyle(prominent: true))
+                    .buttonStyle(GlassActionButtonStyle(prominent: true))
                     .keyboardShortcut(.defaultAction)
             }
             .padding(.top, 6)
@@ -83,30 +88,31 @@ struct PasswordPromptView: View {
         .padding(.horizontal, 21)
         .padding(.vertical, 18)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .glassFloatingRimBorder()
         .onAppear { isFocused = true }
+    }
+
+    private var fieldBackground: Color {
+        if reduceTransparency {
+            return Color(nsColor: .textBackgroundColor)
+        }
+        return colorScheme == .dark
+            ? Color.black.opacity(0.28)
+            : Color.white.opacity(0.62)
+    }
+
+    private var fieldBorder: Color {
+        if isFocused {
+            return Color.accentColor.opacity(0.75)
+        }
+        return colorScheme == .dark
+            ? Color.white.opacity(0.16)
+            : Color.black.opacity(0.14)
     }
 
     /// 空密码也允许提交，由上层直接提示密码错误。
     private func submit() {
         onSubmit(password)
         password = ""
-    }
-}
-
-/// 密码窗口的两个按钮：取消为深色，解开为浅色高亮。
-private struct PasswordActionButtonStyle: ButtonStyle {
-    var prominent: Bool
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.system(size: 12, weight: .medium))
-            .foregroundStyle(prominent ? Color.black.opacity(0.85) : Color.primary)
-            .padding(.horizontal, 22)
-            .padding(.vertical, 7)
-            .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(prominent ? Color.white.opacity(0.88) : Color.white.opacity(0.12))
-            )
-            .opacity(configuration.isPressed ? 0.75 : 1)
     }
 }

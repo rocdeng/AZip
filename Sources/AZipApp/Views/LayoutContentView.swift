@@ -63,10 +63,7 @@ struct LayoutContentView: View {
                     .frame(maxWidth: min(CGFloat(unpositionedEntries.count) * 116, 520))
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
-                    .background(
-                        .ultraThinMaterial,
-                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    )
+                    .glassFloatingCard()
                     Spacer()
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

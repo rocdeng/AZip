@@ -81,7 +81,11 @@ final class FilePreviewer: ObservableObject {
 
         let window = existingOrNewWindow(size: size, rootView: root)
         window.setContentSize(size)
-        window.contentView = NSHostingView(rootView: root)
+        let hosting = NSHostingView(rootView: root)
+        window.contentView = GlassWindowSurface.makeFloatingPanelContainer(
+            size: size,
+            hostingView: hosting
+        )
 
         var origin = Self.origin(for: size)
         origin = Self.clampToScreen(origin: origin, size: size)
@@ -268,33 +272,30 @@ struct PreviewContentView: View {
 
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(.ultraThinMaterial)
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(.white.opacity(0.25), lineWidth: 1)
-
             switch content {
             case let .image(image):
                 Image(nsImage: image)
                     .resizable()
                     .interpolation(.high)
                     .aspectRatio(contentMode: .fit)
-                    .padding(6)
+                    .padding(8)
             case let .text(text):
                 ScrollView {
                     Text(text)
-                        .font(.system(size: 10, design: .monospaced))
+                        .font(AZipFont.monoCaption)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(10)
+                        .padding(12)
                 }
             case let .unavailable(message):
                 Text(message)
-                    .font(.system(size: 11))
+                    .font(AZipFont.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                     .padding(14)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .glassFloatingRimBorder()
     }
 }
