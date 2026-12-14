@@ -13,9 +13,9 @@ struct RootWindow: View {
         // 毛玻璃由 `WindowConfigurator` 在 AppKit 层铺满整个窗口；
         // 这里不再放任何不透明或材质背景，否则会盖住底层的 behindWindow 模糊。
         Group {
-            // 解压进度只由独立浮窗展示，主窗口内不再挂第二份。
-            if model.isInstalling {
-                // 安装同样只由独立浮窗展示。主窗口可能被点 Dock 图标等方式
+            // 解压进度与密码输入只由独立浮窗展示，主窗口内不再挂第二份。
+            if model.isInstalling || isNeedsPassword {
+                // 安装与加密解锁均由独立浮窗承载。主窗口可能被点 Dock 图标等方式
                 // 重新唤醒，这里保持空白，避免安装栏和提示条露在浮窗后面。
                 Color.clear
             } else if browse.isActive {
@@ -41,14 +41,13 @@ struct RootWindow: View {
                 }
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: AZipMetrics.windowCornerRadius, style: .continuous))
         .background(
             WindowConfigurator(
                 title: windowTitle,
-                hidesWindowChrome: archive.job != nil,
                 onWindowReady: { window in
                     // 首帧前为等尺寸而藏起来的窗口：尺寸定下来后再显示。
-                    if window.alphaValue == 0, !isArchiveFlow, !isMounting {
+                    if window.alphaValue == 0, !isArchiveFlow, !isMounting, !isNeedsPassword {
                         Self.reveal(window)
                     }
                     let showsSettings = isSettingsPage
@@ -56,9 +55,9 @@ struct RootWindow: View {
                     if archive.job != nil || model.isInstalling {
                         // 解压/安装由独立浮窗承载，主窗口不露面。
                         window.orderOut(nil)
-                    } else if isArchiveFlow {
+                    } else if isArchiveFlow || isNeedsPassword {
                         // 检测加密、等密码期间只保持透明，不能 orderOut：
-                        // 此时密码窗口还没出来，屏幕上没有任何窗口，
+                        // 此时密码窗口可能还没出来，屏幕上没有任何窗口时，
                         // AppKit 会按「最后一个窗口已关闭」直接退出 App。
                         // 密码窗口出现时会自己把主窗口收起来。
                         Self.conceal(window)
@@ -103,10 +102,7 @@ struct RootWindow: View {
                 }
             )
         )
-        .frame(
-            minWidth: archive.job == nil ? 400 : 360,
-            minHeight: archive.job == nil ? 320 : 200
-        )
+        .frame(minWidth: 400, minHeight: 320)
         .background { navigationShortcuts }
         .overlay(alignment: .top) {
             if !model.isInstalling, let banner = model.banner {
@@ -120,26 +116,32 @@ struct RootWindow: View {
                     .onTapGesture { model.banner = nil }
             }
         }
-        .onChange(of: archive.job?.id) { _, _ in
-            // 解压浮窗用小尺寸，结束后回到设置页尺寸。
-            let size = archive.job == nil
-                ? Self.settingsSize
-                : NSSize(width: 420, height: 240)
-            resizeMainWindow(size)
-        }
         .onAppear {
             // 注册设置窗口入口；直接启动时由 AppDelegate 触发。
             SettingsWindow.opener = { openSettings() }
         }
         .onDrop(of: [.fileURL], isTargeted: $isDropTargeted) { providers in
-            handleDrop(providers)
+            model.isDraggingInternalItem = false
+            return handleDrop(providers)
+        }
+        .onChange(of: isDropTargeted) { _, targeted in
+            if !targeted {
+                // 拖入子视图 Applications 时父视图会先变为 false；延迟一拍再清，
+                // 若仍处于窗口内部悬停（例如拖离 Applications 回到窗口）则保持抑制。
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(250))
+                    if !isDropTargeted {
+                        model.isDraggingInternalItem = false
+                    }
+                }
+            }
         }
         .overlay {
-            if isDropTargeted {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
+            if isDropTargeted && !model.isDraggingInternalItem {
+                RoundedRectangle(cornerRadius: AZipMetrics.windowCornerRadius, style: .continuous)
                     .strokeBorder(Color.accentColor.opacity(0.7), lineWidth: 2)
                     .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        RoundedRectangle(cornerRadius: AZipMetrics.windowCornerRadius, style: .continuous)
                             .fill(Color.accentColor.opacity(0.08))
                     )
                     .allowsHitTesting(false)
@@ -174,18 +176,8 @@ struct RootWindow: View {
         }
     }
 
-    private func resizeMainWindow(_ size: NSSize) {
-        guard let window = NSApp.windows.first(
-            where: { $0.identifier?.rawValue == "AZipMainWindow" }
-        ) ?? NSApp.windows.first(where: { $0.canBecomeMain && !($0 is NSPanel) }) else {
-            return
-        }
-        window.setContentSize(size)
-        window.center()
-    }
-
     private static let bottomBarHeight = DMGSessionModel.bottomBarInset
-    private static let settingsSize = NSSize(width: 520, height: 600)
+    private static let settingsSize = NSSize(width: 520, height: 620)
     private static let settingsFrameKey = "settingsWindow"
     /// 已按设置页摆放过的窗口；离开设置页时清空，下次回到设置页重新摆放。
     private static var settingsPlacedWindow: ObjectIdentifier?
@@ -238,10 +230,15 @@ struct RootWindow: View {
         return false
     }
 
+    private var isNeedsPassword: Bool {
+        if case .needsPassword = model.state { return true }
+        return false
+    }
+
     /// 窗口第一次显示之前同步调用：直接按目标尺寸摆好，或在尺寸未知时先藏起来，
     /// 避免 SwiftUI 默认尺寸的窗口先露一下再变成设置页或 DMG 窗口。
     private func prepareBeforeFirstFrame(_ window: NSWindow) {
-        if isArchiveFlow {
+        if isArchiveFlow || isNeedsPassword {
             // 解压、等密码只显示独立浮窗；这里先保证主窗口不露面。
             Self.conceal(window)
         } else if isMounting {
@@ -250,7 +247,7 @@ struct RootWindow: View {
             // 兜底：挂载太慢时仍要让用户看到进度，不能一直不显示。
             Task { @MainActor [weak window] in
                 try? await Task.sleep(for: .seconds(Self.mountRevealDelay))
-                guard let window, window.alphaValue == 0, !isArchiveFlow else { return }
+                guard let window, window.alphaValue == 0, !isArchiveFlow, !isNeedsPassword else { return }
                 Self.reveal(window)
             }
         } else if browse.isActive {
@@ -371,13 +368,9 @@ struct RootWindow: View {
         case .mounting:
             ProgressView(NSLocalizedString("正在挂载…", comment: ""))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-        case let .needsPassword(url, message):
-            PasswordPromptView(
-                fileName: url.lastPathComponent,
-                message: message,
-                onSubmit: { model.submitPassword($0) },
-                onCancel: { model.cancelPasswordPrompt() }
-            )
+        case .needsPassword:
+            // 加密磁盘映像复用独立无边框密码浮窗，主窗口保持空白并隐藏。
+            Color.clear
         case let .browsing(entries, layout):
             if let layout, model.navigationStack.isEmpty {
                 LayoutContentView(

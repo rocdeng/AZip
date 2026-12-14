@@ -185,7 +185,7 @@ final class ArchiveBrowseSession: ObservableObject {
 
         TaskPanelModel.shared.update(
             TaskPanelState(
-                kind: .extracting,
+                kind: .browseExtracting,
                 iconURL: archiveURL,
                 title: String(
                     format: NSLocalizedString("AZip - 正在解压缩 %@", comment: ""),
@@ -207,35 +207,105 @@ final class ArchiveBrowseSession: ObservableObject {
                 try await ArchiveExtractor.extract(
                     archiveURL: archiveURL,
                     to: destination,
-                    progress: { _ in },
+                    progress: { value in
+                        DispatchQueue.main.async {
+                            guard let self, self.isExtractingAll else { return }
+                            TaskPanelModel.shared.update(
+                                TaskPanelState(
+                                    kind: .browseExtracting,
+                                    iconURL: archiveURL,
+                                    title: String(
+                                        format: NSLocalizedString("AZip - 正在解压缩 %@", comment: ""),
+                                        archiveURL.lastPathComponent
+                                    ),
+                                    detail: String(
+                                        format: NSLocalizedString("%d%% · 正在解压", comment: ""),
+                                        Int((value * 100).rounded())
+                                    ),
+                                    progress: value,
+                                    isFinished: false,
+                                    isIndeterminate: false
+                                )
+                            )
+                        }
+                    },
                     isCancelled: { flag.isSet }
                 )
                 await MainActor.run {
-                    self?.finishExtraction(success: true, destination: destination)
+                    self?.finishExtraction(
+                        archiveURL: archiveURL,
+                        outcome: .succeeded(destination)
+                    )
+                }
+            } catch ArchiveError.cancelled {
+                await MainActor.run {
+                    self?.finishExtraction(archiveURL: archiveURL, outcome: .cancelled)
                 }
             } catch {
                 await MainActor.run {
-                    self?.finishExtraction(success: false, destination: destination)
+                    self?.finishExtraction(
+                        archiveURL: archiveURL,
+                        outcome: .failed(error.localizedDescription)
+                    )
                 }
             }
         }
     }
 
-    private func finishExtraction(success: Bool, destination: URL) {
+    private enum BrowseExtractOutcome {
+        case succeeded(URL)
+        case cancelled
+        case failed(String)
+    }
+
+    private func finishExtraction(archiveURL: URL, outcome: BrowseExtractOutcome) {
         isExtractingAll = false
-        TaskPanelModel.shared.update(nil)
-        ExtractionWindowController.shared.close()
-        NSApp.windows.first { $0.identifier?.rawValue == "AZipMainWindow" }?
-            .makeKeyAndOrderFront(nil)
-        if success {
+        switch outcome {
+        case let .succeeded(destination):
+            TaskPanelModel.shared.update(
+                TaskPanelState(
+                    kind: .browseExtracting,
+                    iconURL: archiveURL,
+                    title: NSLocalizedString("解压完成", comment: ""),
+                    detail: String(
+                        format: NSLocalizedString("已解压到「%@」", comment: ""),
+                        destination.lastPathComponent
+                    ),
+                    progress: 1,
+                    isFinished: true
+                )
+            )
             NSSound(named: NSSound.Name("Submarine"))?.play()
-            NSWorkspace.shared.activateFileViewerSelecting([destination])
-        } else {
-            errorText = NSLocalizedString("解压失败", comment: "")
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(0.8))
+                self.dismissExtractionPanel()
+                NSWorkspace.shared.activateFileViewerSelecting([destination])
+            }
+        case .cancelled:
+            dismissExtractionPanel()
+        case let .failed(message):
+            TaskPanelModel.shared.update(
+                TaskPanelState(
+                    kind: .browseExtracting,
+                    iconURL: archiveURL,
+                    title: NSLocalizedString("解压失败", comment: ""),
+                    detail: message,
+                    progress: 0,
+                    isFinished: true,
+                    isFailed: true
+                )
+            )
         }
     }
 
     func cancelExtraction() {
         cancelFlag.set()
+    }
+
+    func dismissExtractionPanel() {
+        TaskPanelModel.shared.update(nil)
+        ExtractionWindowController.shared.close()
+        NSApp.windows.first { $0.identifier?.rawValue == "AZipMainWindow" }?
+            .makeKeyAndOrderFront(nil)
     }
 }

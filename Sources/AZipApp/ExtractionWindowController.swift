@@ -90,7 +90,17 @@ struct ExtractionPanel: View {
                     onCancel: {
                         switch state.kind {
                         case .extracting:
-                            ArchiveSession.shared.cancel()
+                            if state.isFailed {
+                                ArchiveSession.shared.dismiss()
+                            } else {
+                                ArchiveSession.shared.cancel()
+                            }
+                        case .browseExtracting:
+                            if state.isFailed {
+                                ArchiveBrowseSession.shared.dismissExtractionPanel()
+                            } else {
+                                ArchiveBrowseSession.shared.cancelExtraction()
+                            }
                         case .installing:
                             DMGSessionModel.shared.cancelInstall()
                         }

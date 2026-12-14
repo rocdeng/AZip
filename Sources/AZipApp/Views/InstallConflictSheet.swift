@@ -19,11 +19,13 @@ struct InstallConflictSheet: View {
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
 
-            HStack {
+            HStack(spacing: 10) {
                 Spacer()
                 Button(NSLocalizedString("取消", comment: ""), action: onCancel)
+                    .buttonStyle(GlassActionButtonStyle(prominent: false))
                     .keyboardShortcut(.cancelAction)
                 Button(NSLocalizedString("覆盖安装", comment: ""), action: onConfirm)
+                    .buttonStyle(GlassActionButtonStyle(prominent: true))
                     .keyboardShortcut(.defaultAction)
             }
         }

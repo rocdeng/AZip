@@ -4,6 +4,7 @@ import Foundation
 struct TaskPanelState: Identifiable, Sendable {
     enum Kind: Sendable {
         case extracting
+        case browseExtracting
         case installing
     }
 
@@ -14,10 +15,12 @@ struct TaskPanelState: Identifiable, Sendable {
     let detail: String
     var progress: Double
     var isFinished: Bool = false
+    /// 任务失败：保留浮窗让用户看到原因，同时把操作按钮切换为「关闭」。
+    var isFailed: Bool = false
     /// 无法精确计算进度时使用不确定动画。
     var isIndeterminate: Bool = false
-    /// 解压与安装都支持取消。
-    var isCancellable: Bool { true }
+    /// 进行中允许取消，失败后允许关闭；正常完成后隐藏按钮。
+    var showsActionButton: Bool { !isFinished || isFailed }
 }
 
 @MainActor

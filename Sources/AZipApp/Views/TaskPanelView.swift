@@ -50,7 +50,7 @@ struct TaskPanelView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            if state.isCancellable {
+            if state.showsActionButton {
                 Button(action: onCancel) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 17))
@@ -72,7 +72,10 @@ struct TaskPanelView: View {
                 .buttonStyle(.plain)
                 .onHover { isCancelHovering = $0 }
                 .animation(.easeOut(duration: 0.14), value: isCancelHovering)
-                .help(NSLocalizedString("取消", comment: ""))
+                .help(state.isFailed
+                    ? NSLocalizedString("关闭", comment: "")
+                    : NSLocalizedString("取消", comment: "")
+                )
             }
         }
         .padding(.horizontal, 16)

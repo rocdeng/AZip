@@ -6,9 +6,9 @@ import SwiftUI
 struct SettingsView: View {
     var body: some View {
         AssociationSettingsPane()
-            .frame(width: 520, height: 600)
+            .frame(width: 520, height: 620)
             .clipShape(RoundedRectangle(cornerRadius: AZipMetrics.windowCornerRadius, style: .continuous))
-            .background(WindowConfigurator(title: "AZip"))
+            .background(WindowConfigurator(title: "AZip", windowIdentifier: "AZipSettingsWindow"))
     }
 }
 
@@ -98,11 +98,11 @@ struct AssociationSettingsPane: View {
                 .controlSize(.small)
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.vertical, 7)
     }
 
     private var optionRow: some View {
-        HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             Toggle(
                 NSLocalizedString("安装/解压后把 DMG/压缩包移动到废纸篓", comment: ""),
                 isOn: $deleteArchiveAfterExtraction
@@ -110,12 +110,12 @@ struct AssociationSettingsPane: View {
             .toggleStyle(.checkbox)
             .font(AZipFont.subheadline)
 
-            Spacer()
-
-            HStack(spacing: 6) {
+            HStack(spacing: 8) {
                 Text(NSLocalizedString("界面语言", comment: ""))
                     .font(AZipFont.subheadline)
                     .foregroundStyle(.secondary)
+
+                Spacer()
 
                 Picker("", selection: $model.language) {
                     ForEach(AppLanguage.allCases) { lang in
@@ -134,9 +134,10 @@ struct AssociationSettingsPane: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(NSLocalizedString("勾选后，双击对应文件将由 AZip 打开。", comment: ""))
+            Text(message ?? NSLocalizedString("勾选后，双击对应文件将由 AZip 打开。", comment: ""))
                 .font(AZipFont.caption)
                 .foregroundStyle(.secondary)
+                .lineLimit(2)
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 10) {
@@ -149,13 +150,6 @@ struct AssociationSettingsPane: View {
                     restoreAll()
                 }
                 .controlSize(.small)
-
-                if let message {
-                    Text(message)
-                        .font(AZipFont.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
 
                 Spacer()
 

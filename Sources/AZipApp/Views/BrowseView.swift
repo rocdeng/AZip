@@ -268,7 +268,7 @@ private struct BrowseRow: View, Equatable {
         .padding(.horizontal, 16)
         .padding(.vertical, 7)
         .background(
-            RoundedRectangle(cornerRadius: 5, style: .continuous)
+            RoundedRectangle(cornerRadius: AZipMetrics.selectionCornerRadius, style: .continuous)
                 .fill(Color.accentColor.opacity(isSelected ? 0.20 : 0))
                 .padding(.horizontal, 8)
         )

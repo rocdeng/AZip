@@ -117,11 +117,14 @@
 "退出码 %d：%@" = "exit code %d: %@";
 "普通退出失败（%@）；强制退出失败（%@）" = "Couldn't eject (%@), and force eject also failed (%@)";
 
-/* Encrypted Disk Image */
+/* Encrypted Disk Image & Archive */
 "此磁盘映像已加密" = "This disk image is encrypted";
+"此压缩包已加密" = "This archive is encrypted";
 "密码" = "Password";
+"显示密码" = "Show Password";
 "解开" = "Unlock";
 "解压" = "Extract";
+"密码不正确，请重试" = "Wrong password. Try again.";
 "密码不正确，或该磁盘映像有额外保护，无法解锁。" = "Wrong password, or this disk image has extra protection and can't be unlocked.";
 
 /* Navigation & Quick Install */
@@ -130,6 +133,8 @@
 "AZip - 正在安装 %@" = "Installing %@";
 "AZip - 已安装 %@" = "Installed %@";
 "%d%% · 正在解压" = "%d%% · Extracting";
+"正在解压… 已用 %d 秒" = "Extracting… %ds elapsed";
+" · 还有 %d 个排队" = " · %d more queued";
 "%d%% · 正在复制到应用程序" = "%d%% · Copying to Applications";
 "安装完成" = "Installation complete";
 "准备中…" = "Preparing…";
@@ -138,6 +143,7 @@
 /* Archive Browser & Quick Look */
 "这个文件夹是空的" = "This folder is empty";
 "打开" = "Open";
+"导出" = "Export";
 "导出到…" = "Export to…";
 "双击进入文件夹" = "Double-click to open folder";
 "双击打开" = "Double-click to open";

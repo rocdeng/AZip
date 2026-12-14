@@ -54,7 +54,8 @@ struct LayoutContentView: View {
                             FileTile(
                                 entry: entry,
                                 iconSize: layout.iconSize,
-                                onDropApp: entry.isApplicationsShortcut ? onInstallDroppedApp : nil
+                                onDropApp: entry.isApplicationsShortcut ? onInstallDroppedApp : nil,
+                                usesOverlayLabel: false
                             ) {
                                 onOpen(entry)
                             }

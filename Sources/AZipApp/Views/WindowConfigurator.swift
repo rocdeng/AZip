@@ -4,6 +4,8 @@ import SwiftUI
 struct WindowConfigurator: NSViewRepresentable {
     /// 显示在标题栏的文本，例如 "AZip - multiChat 1.4.7.dmg"。
     var title: String = "AZip"
+    /// 窗口标识符：主窗口用 `AZipMainWindow`，独立设置窗口用独立标识避免被主窗口逻辑误操作。
+    var windowIdentifier: String = "AZipMainWindow"
     /// 解压进度等紧凑浮窗：隐藏标题文字与红绿灯，只留内容。
     var hidesWindowChrome: Bool = false
     /// 窗口就绪后的回调，用于应用会话在窗口出现前排队的尺寸。
@@ -127,7 +129,7 @@ struct WindowConfigurator: NSViewRepresentable {
         window.minSize = hidesWindowChrome
             ? NSSize(width: 360, height: 200)
             : NSSize(width: 400, height: 320)
-        window.identifier = NSUserInterfaceItemIdentifier("AZipMainWindow")
+        window.identifier = NSUserInterfaceItemIdentifier(windowIdentifier)
 
         installVisualEffectView(in: window)
 

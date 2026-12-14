@@ -166,6 +166,9 @@ final class ArchiveSession: ObservableObject {
                         // 悬空的 MainActor Task 可能来不及执行，导致进度不动。
                         DispatchQueue.main.async {
                             guard let self, var current = self.job else { return }
+                            // 收到真实进度后停止计时器，避免它每秒把进度条覆盖回不确定样式。
+                            self.elapsedTask?.cancel()
+                            self.elapsedTask = nil
                             current.progress = value
                             self.job = current
                             self.updatePanel(
@@ -188,6 +191,17 @@ final class ArchiveSession: ObservableObject {
                     current.phase = .finished(destination)
                     self.job = current
                     self.elapsedTask?.cancel()
+                    self.elapsedTask = nil
+                    self.updatePanel(
+                        url: url,
+                        title: NSLocalizedString("解压完成", comment: ""),
+                        progress: 1,
+                        detail: String(
+                            format: NSLocalizedString("已解压到「%@」", comment: ""),
+                            destination.lastPathComponent
+                        ),
+                        finished: true
+                    )
                     NSSound(named: NSSound.Name("Submarine"))?.play()
                     self.advanceOrTerminate(after: 1.2)
 
@@ -207,6 +221,7 @@ final class ArchiveSession: ObservableObject {
                     // 计时器会每秒覆盖浮窗文案，失败/取消后必须停掉，
                     // 否则界面看起来像「一直在解压」。
                     self.elapsedTask?.cancel()
+                    self.elapsedTask = nil
                     if case ArchiveError.passwordRequired = error {
                         // 密码不对：先弹出密码窗口，再收起进度浮窗。
                         // 顺序不能反：两者之间只要有一瞬间屏幕上没有任何窗口，
@@ -222,14 +237,23 @@ final class ArchiveSession: ObservableObject {
                     }
                     if case ArchiveError.cancelled = error {
                         current.phase = .cancelled
+                        self.updatePanel(
+                            url: url,
+                            title: NSLocalizedString("已取消", comment: ""),
+                            progress: current.progress,
+                            detail: NSLocalizedString("已停止", comment: ""),
+                            finished: true
+                        )
                         self.advanceOrTerminate(after: 0.6)
                     } else {
                         current.phase = .failed(error.localizedDescription)
                         self.updatePanel(
                             url: url,
+                            title: NSLocalizedString("解压失败", comment: ""),
                             progress: current.progress,
                             detail: error.localizedDescription,
-                            finished: false
+                            finished: true,
+                            failed: true
                         )
                     }
                     self.job = current
@@ -252,7 +276,7 @@ final class ArchiveSession: ObservableObject {
             var seconds = 0
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
-                guard let self, self.job != nil else { return }
+                guard let self, !Task.isCancelled, self.job != nil else { return }
                 seconds += 1
                 self.updatePanel(
                     url: url,
@@ -289,26 +313,30 @@ final class ArchiveSession: ObservableObject {
 
     private func updatePanel(
         url: URL,
+        title: String? = nil,
         progress: Double,
         detail: String,
         finished: Bool,
+        failed: Bool = false,
         indeterminate: Bool = false
     ) {
         let line = "panel p=\(Int(progress * 100))% \(detail)\n"
         if let h = FileHandle(forWritingAtPath: "/tmp/azip-extract.log") {
             h.seekToEndOfFile(); h.write(Data(line.utf8)); h.closeFile()
         }
+        let resolvedTitle = title ?? String(
+            format: NSLocalizedString("AZip - 正在解压缩 %@", comment: ""),
+            url.lastPathComponent
+        )
         TaskPanelModel.shared.update(
             TaskPanelState(
                 kind: .extracting,
                 iconURL: url,
-                title: String(
-                    format: NSLocalizedString("AZip - 正在解压缩 %@", comment: ""),
-                    url.lastPathComponent
-                ) + badgeSuffix,
-                detail: detail + queueSuffix,
+                title: resolvedTitle + badgeSuffix,
+                detail: finished ? detail : detail + queueSuffix,
                 progress: progress,
                 isFinished: finished,
+                isFailed: failed,
                 isIndeterminate: indeterminate
             )
         )

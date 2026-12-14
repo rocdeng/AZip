@@ -68,6 +68,8 @@ final class DMGSessionModel: ObservableObject {
     @Published var showAssociationSheet = false
     @Published var pendingApps: AppSelection?
     @Published var pendingConflict: ConflictRequest?
+    /// 正在从 DMG 窗口内向外拖拽图标（如拖向 Applications），此时主窗口不显示整窗蓝框。
+    @Published var isDraggingInternalItem = false
 
     private var layout: DMGWindowLayout?
     private var associationPromptShown = false
@@ -275,6 +277,7 @@ final class DMGSessionModel: ObservableObject {
         if await DiskImageMounter.isEncrypted(dmgURL) {
             guard token == sessionToken else { return }
             state = .needsPassword(url: dmgURL, message: nil)
+            presentPasswordWindow(for: dmgURL, message: nil)
             return
         }
 
@@ -291,7 +294,46 @@ final class DMGSessionModel: ObservableObject {
 
     func cancelPasswordPrompt() {
         guard case .needsPassword = state else { return }
+        ArchivePasswordWindowController.shared.close()
         state = .idle
+        if launchedWithFile {
+            NSApp.terminate(nil)
+        } else {
+            revealMainWindow()
+        }
+    }
+
+    private func presentPasswordWindow(for url: URL, message: String?) {
+        Task { @MainActor in
+            if message == nil {
+                // 启动阶段窗口系统可能尚未就绪，稍等一拍再弹出独立密码浮窗。
+                try? await Task.sleep(for: .milliseconds(120))
+            }
+            guard case let .needsPassword(currentURL, currentMessage) = self.state,
+                  currentURL == url else { return }
+            ArchivePasswordWindowController.shared.show(
+                fileName: url.lastPathComponent,
+                title: NSLocalizedString("此磁盘映像已加密", comment: ""),
+                submitTitle: NSLocalizedString("解开", comment: ""),
+                message: currentMessage,
+                onSubmit: { password in
+                    DMGSessionModel.shared.submitPassword(password)
+                },
+                onCancel: {
+                    DMGSessionModel.shared.cancelPasswordPrompt()
+                }
+            )
+        }
+    }
+
+    private func revealMainWindow() {
+        guard let window = NSApp.windows.first(
+            where: { $0.identifier?.rawValue == "AZipMainWindow" }
+        ) else { return }
+        window.alphaValue = 1
+        window.ignoresMouseEvents = false
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     private func performMount(_ dmgURL: URL, password: String?, token: UUID) async {
@@ -321,11 +363,13 @@ final class DMGSessionModel: ObservableObject {
             layout = parsedLayout
             history = [result.mountPoint]
             historyIndex = 0
+            ArchivePasswordWindowController.shared.close()
             state = .browsing(entries: entries, layout: parsedLayout)
 
             if let parsedLayout {
                 resizeWindow(to: parsedLayout.contentSize)
             }
+            revealMainWindow()
         } catch {
             // 已经挂载但后续步骤（扫描/解析）失败时，必须退出卷，否则卷会永久悬挂。
             if let attached {
@@ -335,16 +379,17 @@ final class DMGSessionModel: ObservableObject {
             guard token == sessionToken else { return }
             mount = nil
             if password != nil {
-                // 留在密码输入界面允许重试；原始的 hdiutil/diskutil 报错对用户没有意义。
-                state = .needsPassword(
-                    url: dmgURL,
-                    message: NSLocalizedString(
-                        "密码不正确，或该磁盘映像有额外保护，无法解锁。",
-                        comment: ""
-                    )
+                // 留在密码输入浮窗允许重试；原始的 hdiutil/diskutil 报错对用户没有意义。
+                let errorMessage = NSLocalizedString(
+                    "密码不正确，或该磁盘映像有额外保护，无法解锁。",
+                    comment: ""
                 )
+                state = .needsPassword(url: dmgURL, message: errorMessage)
+                presentPasswordWindow(for: dmgURL, message: errorMessage)
             } else {
+                ArchivePasswordWindowController.shared.close()
                 state = .failed(describe(error))
+                revealMainWindow()
             }
         }
     }
@@ -836,6 +881,7 @@ final class DMGSessionModel: ObservableObject {
         let mountedVolume = mount
         mount = nil
         rootEntries = []
+        ArchivePasswordWindowController.shared.close()
         state = .idle
         navigationStack = []
         dmgName = "AZip"

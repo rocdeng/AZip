@@ -8,6 +8,8 @@ struct PasswordPromptView: View {
     var title: String = NSLocalizedString("此磁盘映像已加密", comment: "")
     /// 确认按钮文字：磁盘映像为「解开」，压缩包为「解压」。
     var submitTitle: String = NSLocalizedString("解开", comment: "")
+    /// 仅独立无边框浮窗叠加 1pt 高光切边；带标题栏主窗口内不得叠加。
+    var showsFloatingRimBorder: Bool = true
     let onSubmit: (String) -> Void
     let onCancel: () -> Void
 
@@ -71,7 +73,8 @@ struct PasswordPromptView: View {
                     .font(AZipFont.caption)
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             HStack(spacing: 11) {
@@ -88,7 +91,7 @@ struct PasswordPromptView: View {
         .padding(.horizontal, 21)
         .padding(.vertical, 18)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .glassFloatingRimBorder()
+        .modifier(OptionalFloatingRimBorder(enabled: showsFloatingRimBorder))
         .onAppear { isFocused = true }
     }
 
@@ -114,5 +117,17 @@ struct PasswordPromptView: View {
     private func submit() {
         onSubmit(password)
         password = ""
+    }
+}
+
+private struct OptionalFloatingRimBorder: ViewModifier {
+    let enabled: Bool
+
+    func body(content: Content) -> some View {
+        if enabled {
+            content.glassFloatingRimBorder()
+        } else {
+            content
+        }
     }
 }

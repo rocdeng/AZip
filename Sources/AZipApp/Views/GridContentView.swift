@@ -15,7 +15,8 @@ struct GridContentView: View {
                 ForEach(entries) { entry in
                     FileTile(
                         entry: entry,
-                        onDropApp: entry.isApplicationsShortcut ? onInstallDroppedApp : nil
+                        onDropApp: entry.isApplicationsShortcut ? onInstallDroppedApp : nil,
+                        usesOverlayLabel: false
                     ) {
                         onOpen(entry)
                     }

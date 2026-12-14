@@ -59,6 +59,7 @@ struct AboutView: View {
             Spacer(minLength: 16)
 
             Button(NSLocalizedString("好", comment: "")) { dismiss() }
+                .buttonStyle(GlassActionButtonStyle(prominent: true))
                 .keyboardShortcut(.defaultAction)
                 .padding(.bottom, 20)
         }

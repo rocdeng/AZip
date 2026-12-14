@@ -8,16 +8,16 @@ final class ArchivePasswordWindowController {
     static let shared = ArchivePasswordWindowController()
 
     private var window: NSWindow?
-    private let size = NSSize(width: 280, height: 210)
+    private let baseSize = NSSize(width: 280, height: 218)
 
     func show() {
         guard let request = ArchiveSession.shared.passwordRequest else { return }
 
-        let view = PasswordPromptView(
+        show(
             fileName: request.url.lastPathComponent,
-            message: request.message,
             title: NSLocalizedString("此压缩包已加密", comment: ""),
             submitTitle: NSLocalizedString("解压", comment: ""),
+            message: request.message,
             onSubmit: { password in
                 // 是否收起窗口由 ArchiveSession 决定：空密码时窗口留在原处直接提示错误。
                 ArchiveSession.shared.submitPassword(password)
@@ -27,26 +27,49 @@ final class ArchivePasswordWindowController {
                 ArchiveSession.shared.cancelPasswordPrompt()
             }
         )
+    }
 
-        // 密码窗口独占前台：主窗口（此时是空白页）先让位，
-        // 与解压浮窗的行为保持一致。
+    /// 通用密码输入浮窗：加密压缩包与加密磁盘映像共用同一套无边框玻璃外观、聚焦与错误抖动。
+    func show(
+        fileName: String,
+        title: String,
+        submitTitle: String,
+        message: String?,
+        onSubmit: @escaping @MainActor (String) -> Void,
+        onCancel: @escaping @MainActor () -> Void
+    ) {
+        let model = DMGSessionModel.shared
+        let view = PasswordPromptView(
+            fileName: fileName,
+            message: message,
+            title: title,
+            submitTitle: submitTitle,
+            showsFloatingRimBorder: true,
+            onSubmit: onSubmit,
+            onCancel: onCancel
+        )
+        .id(model.language)
+        .environment(\.locale, model.language.locale)
+
+        // 密码窗口独占前台：主窗口先让位，与解压浮窗的行为保持一致。
         for main in NSApp.windows
         where main.identifier?.rawValue == "AZipMainWindow" {
             main.orderOut(nil)
         }
 
-        let window = self.window ?? makeWindow()
+        let panelSize = Self.preferredSize(forMessage: message, base: baseSize)
+        let window = self.window ?? makeWindow(size: panelSize)
         self.window = window
 
         // 每次重建内容：密码错误重试时要用新的 message，
         // 复用旧的 hosting 视图会继续显示上一轮内容。
         let hosting = NSHostingView(rootView: view)
         window.contentView = GlassWindowSurface.makeFloatingPanelContainer(
-            size: size,
+            size: panelSize,
             hostingView: hosting
         )
 
-        window.setContentSize(size)
+        window.setContentSize(panelSize)
         if !window.isVisible { window.center() }
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
@@ -55,10 +78,16 @@ final class ArchivePasswordWindowController {
             window.makeFirstResponder(hosting)
             Self.focusPasswordField(in: hosting, window: window)
             // 带错误提示重新弹出，说明上一次密码不对：左右摇一下。
-            if request.message != nil {
+            if message != nil {
                 Self.shake(window)
             }
         }
+    }
+
+    private static func preferredSize(forMessage message: String?, base: NSSize) -> NSSize {
+        guard let message, !message.isEmpty else { return base }
+        let extraHeight: CGFloat = message.count > 36 ? 52 : 34
+        return NSSize(width: base.width, height: base.height + extraHeight)
     }
 
     /// 把键盘焦点直接放进密码输入框。
@@ -118,7 +147,7 @@ final class ArchivePasswordWindowController {
         window?.orderOut(nil)
     }
 
-    private func makeWindow() -> NSWindow {
+    private func makeWindow(size: NSSize) -> NSWindow {
         // 无边框窗口默认不能成为 key window，键盘输入会完全失效，
         // 必须用子类把 canBecomeKey 打开。
         let window = PasswordKeyWindow(

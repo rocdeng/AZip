@@ -31,6 +31,7 @@ enum AZipMetrics {
     static let windowCornerRadius: CGFloat = 14
     static let cardCornerRadius: CGFloat = 12
     static let controlCornerRadius: CGFloat = 8
+    static let selectionCornerRadius: CGFloat = 6
 }
 
 // MARK: - Unified AppKit Window Glass Surface

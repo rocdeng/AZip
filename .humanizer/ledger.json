@@ -1,28 +1,33 @@
 {
   "files": {
     "Resources/en.lproj/Localizable.strings": {
-      "sha256": "c33bb2e0faee0bc45e3a3ac07bb0e9d3d591ef6f4e2f9c1715edd0eb78b3c751",
-      "total_strings": 120,
-      "updated_at": "2026-12-08T08:37:47Z"
+      "sha256": "a49b4a618a1f6144998498b9a178783bfce52a11579a6d7d30f727c9b1313483",
+      "total_strings": 126,
+      "updated_at": "2026-12-14T11:32:24Z"
     },
     "Resources/en.lproj/ServicesMenu.strings": {
       "sha256": "792868b6b87b4b517a225c5e303fd3f180f90295902f9746041fc478090a2350",
       "total_strings": 1,
-      "updated_at": "2026-12-08T08:37:47Z"
+      "updated_at": "2026-12-14T11:32:24Z"
     },
     "Resources/zh-Hans.lproj/Localizable.strings": {
-      "sha256": "7b6c04b6f5682ccf7555048848c76bd7d58701a4f2baf8df62aff3c05f75a13d",
-      "total_strings": 120,
-      "updated_at": "2026-12-08T08:37:47Z"
+      "sha256": "faa28d8074ff2a1e86dbfc36be649e09c4ebf77d120ab3c696e72365bdba0a7b",
+      "total_strings": 126,
+      "updated_at": "2026-12-14T11:32:24Z"
     },
     "Resources/zh-Hans.lproj/ServicesMenu.strings": {
       "sha256": "2079cd7e7748a76ba00ee9d570429be3085b055fde2ff4002f722905b0029bcb",
       "total_strings": 1,
-      "updated_at": "2026-12-08T08:37:47Z"
+      "updated_at": "2026-12-14T11:32:24Z"
     }
   },
   "strings": {
     "Resources/en.lproj/Localizable.strings": {
+      " · 还有 %d 个排队": {
+        "sha256": "8c424e949ca49abea7b226cef697733838f082230755e956f01fb6fb96a92e8b",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": " · %d more queued"
+      },
       "%@ · 无法预览此类型": {
         "sha256": "5f169304b52207e8a8e95d9fd1776b6ed01d9389f8337f2fad7f32963b34c95f",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -298,6 +303,16 @@
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "Wrong password, or this disk image has extra protection and can't be unlocked."
       },
+      "密码不正确，请重试": {
+        "sha256": "324fa52bda8a3cd658eb1259643bb8d365461b897081d10ecd3cb2adfe5f7b84",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "Wrong password. Try again."
+      },
+      "导出": {
+        "sha256": "3664895579f0a7e68c4aa09c91316e20239bc74499010e6423ece40cad7c28f7",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "Export"
+      },
       "导出到…": {
         "sha256": "edd49bebabb093a3252c35ba74373d946041cf77c49ce41eb7de54560a5b402e",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -443,6 +458,11 @@
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "Can't preview this file"
       },
+      "显示密码": {
+        "sha256": "81f33754fd8c1c35dbbb7b689fb90822d4ce0178455d8fb9271708c8896b67f2",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "Show Password"
+      },
       "普通退出失败（%@）；强制退出失败（%@）": {
         "sha256": "07c9c17c66966dfed48c8aae6cbe73c2a727708c658a98bd51df5f1cf95e61f5",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -477,6 +497,16 @@
         "sha256": "c926c2c50e65d5a5799f548604472ee8554b53c376e45be580b3a06a484d8fc0",
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "Opening…"
+      },
+      "正在解压… 已用 %d 秒": {
+        "sha256": "2426ecca0ed6b68b7da04afa41aa89ce00494159f8c3a12fa8f95597f7b67536",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "Extracting… %ds elapsed"
+      },
+      "此压缩包已加密": {
+        "sha256": "c6948883e95c847f79593c2ef9501ea42337bde147e33e31a1ab19eab48b987f",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "This archive is encrypted"
       },
       "此磁盘映像已加密": {
         "sha256": "735e3eaeb90b4fdc82610da266c5b835d6d1e6b20c5000c946b6ab963ef04daf",
@@ -632,6 +662,11 @@
       }
     },
     "Resources/zh-Hans.lproj/Localizable.strings": {
+      " · 还有 %d 个排队": {
+        "sha256": "4f8c6fe1521be9173c5ccef50fd72f04417c928e74f056268d0a9349cd944b15",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": " · 还有 %d 个排队"
+      },
       "%@ · 无法预览此类型": {
         "sha256": "bb49056070d0cc91add8f250deec868642c606d8d29a5abc0e4a5289293dc881",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -907,6 +942,16 @@
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "密码不对，或这个磁盘映像还有其他保护，没法解锁。"
       },
+      "密码不正确，请重试": {
+        "sha256": "bc29e070189f59fc9e0ad849da5c772ff28f7b279427fb7cb360ec53120f32e9",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "密码不对，再试一次"
+      },
+      "导出": {
+        "sha256": "76420433f22d1c80eafa86c61398ab3bd4e6d4149271f82525054ccb97f669fd",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "导出"
+      },
       "导出到…": {
         "sha256": "ddf8a084e3955f5e4d3074d6167961ecceab794c72a76d087646678f2637474e",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -1052,6 +1097,11 @@
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "无法预览这个文件"
       },
+      "显示密码": {
+        "sha256": "ffe21a671190323eb55aa45c08a305b514bd6c990a08e406c146e0301b85ebad",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "显示密码"
+      },
       "普通退出失败（%@）；强制退出失败（%@）": {
         "sha256": "5916a71c72ecb45382338741a73bfb15b1428eecf53543ba522757783b78f3c3",
         "updated_at": "2026-11-29T00:22:01Z",
@@ -1086,6 +1136,16 @@
         "sha256": "821ffb8cd6a235943a524f91fbf1148e20a69e7eef2603a70dce3fb013552aa5",
         "updated_at": "2026-11-29T00:22:01Z",
         "value": "正在打开…"
+      },
+      "正在解压… 已用 %d 秒": {
+        "sha256": "cfe5c7f3b4101181b01b646ddb2d1d30c9db5128ef52f2b491ce93fccc05de61",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "正在解压… 已用 %d 秒"
+      },
+      "此压缩包已加密": {
+        "sha256": "5f8a2546627902dc3d1df278a8b7e362c162d485d6f1d6f07d6e0d5c862ab2a4",
+        "updated_at": "2026-12-14T11:32:24Z",
+        "value": "这个压缩包已加密"
       },
       "此磁盘映像已加密": {
         "sha256": "b33761e55d697dc09399f67a2f2f7e300fadf8e12530369c06da626914e8634d",

@@ -34,7 +34,7 @@ struct AssociationSheet: View {
                     .labelsHidden()
             }
             .padding(10)
-            .glassInsetCard(cornerRadius: AZipMetrics.controlCornerRadius)
+            .glassInsetCard()
 
             Text(NSLocalizedString("勾选后，双击 .dmg 文件将由 AZip 打开。之后可在设置中修改。", comment: ""))
                 .font(AZipFont.caption)
@@ -48,15 +48,17 @@ struct AssociationSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack {
+            HStack(spacing: 10) {
                 Spacer()
                 Button(NSLocalizedString("以后再说", comment: "")) {
                     didOffer = true
                     dismiss()
                 }
+                .buttonStyle(GlassActionButtonStyle(prominent: false))
                 Button(NSLocalizedString("确认关联", comment: "")) {
                     apply()
                 }
+                .buttonStyle(GlassActionButtonStyle(prominent: true))
                 .keyboardShortcut(.defaultAction)
             }
         }

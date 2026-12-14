@@ -12,9 +12,13 @@ struct FileTile: View {
     var labelColor: Color = .primary
     /// 仅「Applications」快捷方式设置：把 App 拖到它上面时直接安装。
     var onDropApp: (@MainActor @Sendable (URL) -> Void)?
+    /// `.DS_Store` 绝对定位模式用 overlay 让 `.position()` 对齐图标中心；
+    /// 网格模式用普通 VStack 让两行标签参与高度排版，避免与下一行重叠。
+    var usesOverlayLabel: Bool = true
     let onOpen: () -> Void
 
     @State private var isHovering = false
+    @State private var isDropTargeted = false
 
     /// 系统图标。
     ///
@@ -69,31 +73,67 @@ struct FileTile: View {
         FileManager.default.displayName(atPath: entry.url.path)
     }
 
-    var body: some View {
-        // 图标单独占满 frame，文字用 overlay 向下溢出：
-        // 这样 `.position()` 对齐的是「图标中心」而不是「图标+文字」整体的中心，
-        // 图标才不会比系统窗口里的位置高出一截。
-        iconView
-            .frame(width: iconSize, height: iconSize)
-            .overlay(alignment: .top) {
-                Text(displayName)
-                    .font(AZipFont.caption)
-                    .lineLimit(2)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(labelColor)
-                    // 必须给固定宽度：overlay 的提议尺寸只有图标那么大（64pt），
-                    // maxWidth 不会撑开容器，"Applications" 会被折成 "Application/s"。
-                    .frame(width: iconSize + 44)
-                    .offset(y: iconSize + Self.labelSpacing)
+    private var labelView: some View {
+        Text(displayName)
+            .font(AZipFont.caption)
+            .lineLimit(2)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(labelColor)
+            // 必须给固定宽度：overlay 的提议尺寸只有图标那么大（64pt），
+            // maxWidth 不会撑开容器，"Applications" 会被折成 "Application/s"。
+            .frame(width: iconSize + 44)
+    }
+
+    @ViewBuilder
+    private var tileContent: some View {
+        if usesOverlayLabel {
+            // 图标单独占满 frame，文字用 overlay 向下溢出：
+            // 这样 `.position()` 对齐的是「图标中心」而不是「图标+文字」整体的中心，
+            // 图标才不会比系统窗口里的位置高出一截。
+            iconView
+                .frame(width: iconSize, height: iconSize)
+                .overlay(alignment: .top) {
+                    labelView
+                        .offset(y: iconSize + Self.labelSpacing)
+                }
+        } else {
+            VStack(spacing: Self.labelSpacing) {
+                iconView
+                    .frame(width: iconSize, height: iconSize)
+                labelView
             }
+        }
+    }
+
+    var body: some View {
+        let highlightShape = RoundedRectangle(
+            cornerRadius: AZipMetrics.selectionCornerRadius,
+            style: .continuous
+        )
+        tileContent
             .padding(4)
             .background(
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(Color.accentColor.opacity(isHovering ? 0.18 : 0))
+                highlightShape
+                    .fill(
+                        isDropTargeted
+                            ? Color.accentColor.opacity(0.24)
+                            : Color.accentColor.opacity(isHovering ? 0.18 : 0)
+                    )
             )
+            .overlay(
+                highlightShape
+                    .strokeBorder(
+                        Color.accentColor.opacity(isDropTargeted ? 0.85 : 0),
+                        lineWidth: 2
+                    )
+                    .allowsHitTesting(false)
+            )
+            .animation(.easeOut(duration: 0.14), value: isDropTargeted)
             .onHover { isHovering = $0 }
             .onTapGesture(count: 2, perform: onOpen)
             .onDrag {
+                // 标记窗口内拖拽，避免整窗拖放遮罩误亮蓝色框。
+                DMGSessionModel.shared.isDraggingInternalItem = true
                 // 拖放安装不走「极速安装」，这里登记一次，用于装完后按开关清理 dmg。
                 DMGSessionModel.shared.noteDragInstall(of: entry)
                 // 显式提供 file URL：`NSItemProvider(contentsOf:)` 对 `.app` 包
@@ -105,7 +145,7 @@ struct FileTile: View {
                 return provider
             }
             .help(entry.name)
-            .appDropTarget(onDropApp)
+            .appDropTarget(isTargeted: $isDropTargeted, handler: onDropApp)
     }
 }
 
@@ -113,9 +153,15 @@ struct FileTile: View {
 /// 未启用时返回原视图，避免普通图标吞掉拖放事件。
 private extension View {
     @ViewBuilder
-    func appDropTarget(_ handler: (@MainActor @Sendable (URL) -> Void)?) -> some View {
+    func appDropTarget(
+        isTargeted: Binding<Bool>,
+        handler: (@MainActor @Sendable (URL) -> Void)?
+    ) -> some View {
         if let handler {
-            onDrop(of: [.fileURL], isTargeted: nil) { providers in
+            onDrop(of: [.fileURL], isTargeted: isTargeted) { providers in
+                Task { @MainActor in
+                    DMGSessionModel.shared.isDraggingInternalItem = false
+                }
                 guard let provider = providers.first else { return false }
                 provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { item, _ in
                     let url: URL?
